@@ -1,0 +1,3961 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="description"
+    content="Charcoal & Cheese — burgers, grills and fast food in NFC Phase 1, Lahore. Where flavour meets fire.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <title>Charcoal &amp; Cheese | Where Flavour Meets Fire — Lahore</title>
+  <link rel="preload" as="image" href="assets/burger-bottom.webp">
+  <link rel="preload" as="image" href="assets/burger-patty.webp">
+  <link rel="preload" as="image" href="assets/burger-veg.webp">
+  <link rel="preload" as="image" href="assets/burger-top.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.egora.pk" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0908;
+      --panel: #171210;
+      --panel2: #1f1813;
+      --line: #34271d;
+      --cream: #fff3e0;
+      --muted: #c9b3a0;
+      --fire: #ff6712;
+      --cheese: #ffb627;
+      --red: #d63a1f;
+      --ok: #7fc97f
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--cream);
+      font-family: Manrope, system-ui, sans-serif;
+      overflow-x: hidden;
+      padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer;
+      min-height: 40px
+    }
+
+    a {
+      color: inherit
+    }
+
+    img {
+      max-width: 100%;
+      display: block
+    }
+
+    .display {
+      font-family: Anton, "Arial Narrow", sans-serif;
+      font-weight: 400;
+      letter-spacing: .01em;
+      text-transform: uppercase;
+      line-height: .92
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 22px
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 32px;
+      background: linear-gradient(180deg, rgba(8, 6, 5, .92) 0%, rgba(8, 6, 5, .58) 65%, transparent 100%);
+      backdrop-filter: blur(8px)
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      min-height: 44px
+    }
+
+    .nav-logo {
+      height: 42px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 2px 10px rgba(255, 120, 24, .28))
+    }
+
+    .loc-logo {
+      height: 52px;
+      width: auto;
+      display: block;
+      margin: 0 auto 2px;
+      filter: drop-shadow(0 4px 16px rgba(255, 120, 24, .3))
+    }
+
+    .foot-logo {
+      height: 48px;
+      width: auto;
+      display: block;
+      margin-bottom: 10px
+    }
+
+    .logo b {
+      font-family: Anton, sans-serif;
+      font-weight: 400;
+      font-size: 20px;
+      letter-spacing: .04em;
+      line-height: 1;
+      text-transform: uppercase;
+      color: #fff
+    }
+
+    .logo b span {
+      color: var(--cheese)
+    }
+
+    .logo small {
+      display: block;
+      font-family: Manrope, sans-serif;
+      font-size: 9px;
+      letter-spacing: .26em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 4px
+    }
+
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 99px;
+      background: rgba(16, 12, 10, .76);
+      border: 1px solid rgba(255, 182, 39, .14);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .05);
+      backdrop-filter: blur(12px)
+    }
+
+    .navlinks a {
+      position: relative;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: #b8a391;
+      padding: 9px 18px;
+      border-radius: 99px;
+      transition: color .25s, background .25s
+    }
+
+    .navlinks a:hover,
+    .navlinks a.on {
+      color: #fff
+    }
+
+    .navlinks a:first-child {
+      color: #fff
+    }
+
+    .navlinks a:first-child:after,
+    .navlinks a:hover:after {
+      content: "";
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 2px;
+      height: 2px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, #ff7a18, #ffb627, transparent);
+      box-shadow: 0 0 10px rgba(255, 130, 24, .85)
+    }
+
+    .cartbtn {
+      border: 0;
+      background: linear-gradient(135deg, #ffb627 0%, #ff6712 100%);
+      color: #1a0d02;
+      font-weight: 800;
+      font-size: 14px;
+      border-radius: 99px;
+      padding: 5px 6px 5px 20px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      box-shadow: 0 6px 24px rgba(255, 103, 18, .38), inset 0 1px 0 rgba(255, 255, 255, .35);
+      transition: transform .2s, box-shadow .2s
+    }
+
+    .cartbtn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px rgba(255, 120, 24, .52), inset 0 1px 0 rgba(255, 255, 255, .45)
+    }
+
+    .cartbtn .cart-badge {
+      background: #160b03;
+      color: var(--cheese);
+      border-radius: 99px;
+      min-width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 12px;
+      padding: 0 8px
+    }
+
+    .cartbtn .cart-badge svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 14px
+    }
+
+    .cartbtn i {
+      font-style: normal;
+      font-weight: 800;
+      line-height: 1
+    }
+
+    /* 3D FILM */
+    #film {
+      position: relative;
+      height: 480vh
+    }
+
+    #stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+      background: radial-gradient(880px 580px at 72% 58%, rgba(255, 103, 18, .22) 0%, rgba(61, 28, 8, .55) 34%, #140b06 60%, #070504 86%)
+    }
+
+    #stage:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(520px 380px at 4% 96%, rgba(255, 90, 15, .22) 0%, rgba(120, 35, 5, .08) 45%, transparent 72%), radial-gradient(460px 320px at 96% 18%, rgba(255, 120, 24, .12) 0%, transparent 70%)
+    }
+
+    #stage canvas {
+      position: absolute;
+      inset: 0
+    }
+
+    .hero-arcs {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden
+    }
+
+    .hero-arcs svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      opacity: .85
+    }
+
+    .blayer {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 1;
+      width: 455px;
+      height: 347px;
+      max-width: none;
+      pointer-events: none;
+      will-change: transform
+    }
+
+    #stage.no3d .blayer {
+      left: 68%;
+      top: 52%;
+      transform: translate(-50%, -50%) scale(1.25)
+    }
+
+    @media(max-width:900px) {
+      #stage.no3d .blayer {
+        left: 50%;
+        top: 25%;
+        transform: translate(-50%, -50%) scale(.74)
+      }
+    }
+
+    #stage:after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      inset: auto 0 0;
+      height: 22vh;
+      background: linear-gradient(transparent, #0b0908);
+      pointer-events: none
+    }
+
+    .grain {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      opacity: .45;
+      pointer-events: none;
+      background-image: radial-gradient(#ffffff14 .6px, transparent .7px);
+      background-size: 5px 5px;
+      mix-blend-mode: overlay
+    }
+
+    .chapter {
+      position: absolute;
+      z-index: 3;
+      left: max(28px, 6vw);
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(580px, 48vw);
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .chapter.on {
+      pointer-events: auto
+    }
+
+    .kick {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--cheese);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      margin-bottom: 18px
+    }
+
+    .kick:before {
+      content: "";
+      width: 38px;
+      height: 2px;
+      background: var(--fire)
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px 6px 10px;
+      border-radius: 99px;
+      background: rgba(24, 16, 11, .8);
+      border: 1px solid rgba(255, 182, 39, .26);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .06);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: .03em;
+      color: #f4e6d8;
+      margin-bottom: 18px
+    }
+
+    .hero-badge svg {
+      width: 15px;
+      height: 15px;
+      color: #ffb627;
+      flex: 0 0 15px
+    }
+
+    .hero-badge span {
+      color: var(--cheese)
+    }
+
+    .chapter h1,
+    .chapter h2 {
+      font-family: Anton, "Arial Narrow", sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      line-height: .9;
+      margin: 0;
+      font-size: clamp(52px, 7.4vw, 104px)
+    }
+
+    .chapter[data-c="0"] h1 {
+      font-size: clamp(54px, 7.2vw, 98px);
+      line-height: .92;
+      letter-spacing: .01em;
+      transform: skewX(-6deg);
+      transform-origin: left center;
+      color: #fff;
+      text-shadow: 0 10px 34px rgba(0, 0, 0, .65)
+    }
+
+    .chapter[data-c="0"] h1 em {
+      background: linear-gradient(180deg, #ffc53d 0%, #ff7315 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 22px rgba(255, 115, 21, .35))
+    }
+
+    .hero-streak {
+      position: relative;
+      height: 2px;
+      width: min(460px, 88%);
+      margin: 18px 0 0;
+      background: linear-gradient(90deg, #ffb627 0%, #ff6712 45%, transparent 100%);
+      border-radius: 99px;
+      box-shadow: 0 0 16px rgba(255, 115, 21, .75)
+    }
+
+    .hero-streak:before {
+      content: "";
+      position: absolute;
+      left: 18%;
+      top: -1px;
+      width: 36%;
+      height: 4px;
+      background: radial-gradient(ellipse at center, rgba(255, 220, 130, .95) 0%, transparent 75%);
+      filter: blur(1px)
+    }
+
+    .chapter h1 em,
+    .chapter h2 em {
+      font-style: normal;
+      color: var(--fire)
+    }
+
+    .chapter h1 .yl,
+    .chapter h2 .yl {
+      color: var(--cheese)
+    }
+
+    .chapter p {
+      color: var(--muted);
+      font-size: 16.5px;
+      line-height: 1.65;
+      max-width: 460px;
+      margin: 20px 0 0
+    }
+
+    .ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 26px
+    }
+
+    .btn {
+      border: 0;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 24px;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 14.5px;
+      transition: transform .2s, box-shadow .2s, border-color .2s, background .2s
+    }
+
+    .btn.fire {
+      background: linear-gradient(135deg, #ffb627 0%, #ff6712 100%);
+      color: #1a0d02;
+      box-shadow: 0 6px 26px rgba(255, 103, 18, .38), inset 0 1px 0 rgba(255, 255, 255, .35)
+    }
+
+    .btn.fire:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(255, 120, 24, .5)
+    }
+
+    .btn.ghost {
+      background: rgba(16, 11, 8, .72);
+      color: var(--cream);
+      border: 1px solid rgba(255, 150, 65, .34);
+      backdrop-filter: blur(6px)
+    }
+
+    .btn.ghost:hover {
+      border-color: var(--cheese);
+      background: rgba(28, 18, 11, .85)
+    }
+
+    .btn .ic {
+      width: 26px;
+      height: 26px;
+      border-radius: 99px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 12px;
+      line-height: 1;
+      flex: 0 0 26px
+    }
+
+    .btn.fire .ic {
+      background: #180b03;
+      color: #ffb627
+    }
+
+    .btn.ghost .ic {
+      background: rgba(255, 140, 40, .14);
+      border: 1px solid rgba(255, 160, 60, .45);
+      color: #ffb627;
+      font-size: 10px;
+      padding-left: 2px
+    }
+
+    .offer {
+      display: inline-flex;
+      gap: 9px;
+      align-items: center;
+      margin-top: 18px;
+      background: rgba(20, 14, 10, .78);
+      border: 1px solid rgba(255, 182, 39, .25);
+      color: #e9d6c2;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 8px 16px;
+      border-radius: 99px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, .35)
+    }
+
+    .offer svg {
+      width: 14px;
+      height: 14px;
+      color: var(--cheese);
+      flex: 0 0 14px
+    }
+
+    .rail {
+      position: absolute;
+      z-index: 5;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .rail button {
+      width: 32px;
+      height: 32px;
+      min-height: 32px;
+      border: 0;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      padding: 0
+    }
+
+    .rail button i {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: #574233;
+      display: block;
+      transition: .3s
+    }
+
+    .rail button.on i {
+      width: 9px;
+      height: 9px;
+      background: var(--cheese);
+      box-shadow: 0 0 0 4px rgba(255, 145, 36, .22), 0 0 14px rgba(255, 165, 40, .9)
+    }
+
+    .scrollhint {
+      position: absolute;
+      z-index: 4;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px
+    }
+
+    .scroll-pill {
+      width: 20px;
+      height: 34px;
+      border-radius: 99px;
+      border: 1.5px solid rgba(255, 140, 50, .65);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 14px rgba(255, 103, 18, .25);
+      position: relative
+    }
+
+    .scroll-pill:after {
+      content: "↓";
+      color: #ff8c2e;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      animation: drip 1.8s infinite
+    }
+
+    .scroll-label {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      white-space: nowrap
+    }
+
+    .scroll-label:before,
+    .scroll-label:after {
+      content: "";
+      width: 54px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 150, 70, .38))
+    }
+
+    .scroll-label:after {
+      background: linear-gradient(90deg, rgba(255, 150, 70, .38), transparent)
+    }
+
+    @keyframes drip {
+
+      0%,
+      100% {
+        transform: translateY(-2px);
+        opacity: .65
+      }
+
+      50% {
+        transform: translateY(3px);
+        opacity: 1
+      }
+    }
+
+    .chapno {
+      position: absolute;
+      z-index: 2;
+      right: 4vw;
+      bottom: 2vh;
+      font-family: Anton, sans-serif;
+      font-size: 24vh;
+      line-height: .85;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 170, 70, .16);
+      pointer-events: none
+    }
+
+    /* MARQUEE */
+    .marquee {
+      border-block: 1px solid var(--line);
+      background: #120d0a;
+      overflow: hidden;
+      padding: 16px 0
+    }
+
+    .marquee div {
+      display: flex;
+      gap: 44px;
+      width: max-content;
+      animation: mq 26s linear infinite;
+      font-family: Anton, sans-serif;
+      text-transform: uppercase;
+      font-size: 22px;
+      letter-spacing: .05em;
+      white-space: nowrap
+    }
+
+    .marquee span b {
+      color: var(--fire);
+      font-weight: 400
+    }
+
+    @keyframes mq {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    section {
+      padding: 96px 0
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 38px
+    }
+
+    .sec-head h2 {
+      font-size: clamp(38px, 5vw, 64px);
+      margin: 0
+    }
+
+    .sec-head h2 em {
+      font-style: normal;
+      color: var(--fire)
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      max-width: 420px;
+      line-height: 1.65;
+      margin: 0
+    }
+
+    /* SIGNATURES */
+    #signatures {
+      position: relative;
+      overflow: hidden;
+      padding: 96px 0 36px;
+      background: radial-gradient(760px 480px at 14% 78%, rgba(255, 95, 15, .16) 0%, transparent 65%), radial-gradient(680px 460px at 88% 36%, rgba(255, 115, 21, .13) 0%, transparent 65%), #070504
+    }
+
+    #signatures .wrap {
+      position: relative;
+      z-index: 2
+    }
+
+    .sig-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 32px
+    }
+
+    .sig-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, #ffd23f 0%, #ff8c1a 100%);
+      color: #1a0d02;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: .04em;
+      padding: 5px 15px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(255, 160, 30, .28)
+    }
+
+    .sig-head h2 {
+      font-size: clamp(38px, 4.8vw, 60px);
+      margin: 0;
+      line-height: .92;
+      transform: skewX(-6deg);
+      transform-origin: left center;
+      color: #fff
+    }
+
+    .sig-head h2 em {
+      font-style: normal;
+      background: linear-gradient(180deg, #ff9e2c 0%, #ff5e0e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .sig-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      max-width: 410px
+    }
+
+    .sig-right p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 0
+    }
+
+    .sig-arrow {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 150, 60, .45);
+      background: rgba(20, 13, 8, .8);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      font-size: 17px;
+      box-shadow: 0 0 18px rgba(255, 103, 18, .2);
+      transition: border-color .2s, transform .2s
+    }
+
+    .sig-arrow:hover {
+      border-color: var(--cheese);
+      transform: translateX(2px)
+    }
+
+    .sig {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      grid-auto-rows: 255px;
+      gap: 16px
+    }
+
+    .card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #120c08;
+      border: 1px solid rgba(255, 155, 60, .24);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .55);
+      transition: border-color .25s, box-shadow .25s, transform .25s
+    }
+
+    .card:hover {
+      border-color: rgba(255, 182, 39, .55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, .65), 0 0 24px rgba(255, 103, 18, .18)
+    }
+
+    .card.tall {
+      grid-row: span 2;
+      border-color: rgba(255, 165, 65, .38);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .6), 0 0 28px rgba(255, 103, 18, .16)
+    }
+
+    .card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .8s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .card:hover img {
+      transform: scale(1.06)
+    }
+
+    .card .shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 5, 3, .08) 25%, rgba(8, 5, 3, .82) 72%, rgba(6, 4, 3, .96) 100%)
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 99px;
+      background: rgba(15, 10, 7, .78);
+      border: 1px solid rgba(255, 170, 60, .4);
+      color: #fff3e0;
+      font-size: 12px;
+      font-weight: 700;
+      backdrop-filter: blur(6px)
+    }
+
+    .card-badge svg {
+      width: 13px;
+      height: 13px;
+      color: var(--cheese)
+    }
+
+    .card .info {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 16px;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px
+    }
+
+    .card h3 {
+      font-family: Anton, sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      font-size: 25px;
+      margin: 0 0 3px;
+      line-height: 1;
+      color: #fff;
+      letter-spacing: .01em
+    }
+
+    .card.tall h3 {
+      font-size: 32px
+    }
+
+    .card .cdesc {
+      color: #cbb8a8;
+      font-size: 12.5px;
+      margin: 0 0 5px;
+      line-height: 1.35
+    }
+
+    .card .meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px
+    }
+
+    .card .rate {
+      color: #fff;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px
+    }
+
+    .card .rate b {
+      color: #ffc53d
+    }
+
+    .card .rate span {
+      color: #9f8b7a;
+      font-weight: 500
+    }
+
+    .card .pr {
+      color: var(--muted);
+      font-size: 12.5px
+    }
+
+    .card .pr b {
+      color: var(--cheese);
+      font-size: 13.5px
+    }
+
+    .card .pr s {
+      opacity: .6;
+      margin-left: 4px
+    }
+
+    .add {
+      border: 0;
+      background: linear-gradient(135deg, #ff9d2e 0%, #ff5e0e 100%);
+      color: #1a0d02;
+      font-weight: 800;
+      font-size: 13.5px;
+      border-radius: 99px;
+      padding: 5px 6px 5px 15px;
+      min-height: 38px;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(255, 103, 18, .35)
+    }
+
+    .add:hover {
+      background: linear-gradient(135deg, #ffb627 0%, #ff7315 100%)
+    }
+
+    .add i {
+      font-style: normal;
+      width: 22px;
+      height: 22px;
+      border-radius: 99px;
+      background: #1a0d02;
+      color: #ffb627;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      line-height: 1
+    }
+
+    /* NUMBERS / STORY STRIP */
+    .strip {
+      position: relative;
+      overflow: hidden;
+      padding: 34px 0 80px;
+      background: #070504
+    }
+
+    .strip-wave {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0
+    }
+
+    .strip-wave svg {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .strip .wrap {
+      position: relative;
+      z-index: 2
+    }
+
+    .strip-pill {
+      display: grid;
+      grid-template-columns: 1.35fr repeat(3, 1fr);
+      gap: 24px;
+      align-items: center;
+      padding: 24px 36px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, rgba(20, 12, 7, .92) 0%, rgba(54, 24, 8, .86) 52%, rgba(20, 12, 7, .92) 100%);
+      border: 1px solid rgba(255, 155, 60, .3);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, .65), 0 0 36px rgba(255, 103, 18, .14);
+      backdrop-filter: blur(10px)
+    }
+
+    .strip-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px
+    }
+
+    .strip-icon {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      border-radius: 14px;
+      background: rgba(255, 103, 18, .12);
+      border: 1px solid rgba(255, 150, 60, .28);
+      display: grid;
+      place-items: center;
+      color: #ff7b1c
+    }
+
+    .strip h2 {
+      font-size: clamp(22px, 2.4vw, 30px);
+      margin: 0;
+      line-height: .95;
+      color: #fff
+    }
+
+    .strip h2 em {
+      font-style: normal;
+      color: var(--fire)
+    }
+
+    .stat {
+      padding-left: 24px;
+      border-left: 1px solid rgba(255, 255, 255, .12)
+    }
+
+    .stat b {
+      font-family: Anton, sans-serif;
+      font-weight: 400;
+      font-size: 44px;
+      background: linear-gradient(180deg, #ffb627 0%, #ff6712 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: block;
+      line-height: 1
+    }
+
+    .stat span {
+      color: #d2c0b0;
+      font-size: 13px;
+      font-weight: 600;
+      display: block;
+      margin-top: 4px
+    }
+
+    /* MENU */
+    #menu {
+      position: relative;
+      overflow: hidden;
+      padding: 0 0 96px;
+      background: #070504
+    }
+
+    .menu-banner {
+      position: relative;
+      padding: 58px 0 24px;
+      overflow: hidden;
+      background: radial-gradient(520px 340px at 80% 54%, rgba(255, 103, 18, .28) 0%, rgba(90, 32, 6, .18) 48%, transparent 74%), #070504
+    }
+
+    .menu-banner-art {
+      position: absolute;
+      right: max(18px, 3.5vw);
+      top: 6px;
+      bottom: 0;
+      width: min(380px, 36vw);
+      pointer-events: none;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end
+    }
+
+    .menu-banner-art img {
+      max-height: 100%;
+      max-width: 100%;
+      width: auto;
+      height: 96%;
+      object-fit: contain;
+      object-position: right center;
+      filter: drop-shadow(0 16px 32px rgba(0, 0, 0, .7)) drop-shadow(0 0 28px rgba(255, 103, 18, .22))
+    }
+
+    .menu-banner .wrap,
+    .menu-tools-wrap {
+      position: relative;
+      z-index: 2
+    }
+
+    .menu-kick {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--cheese);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      margin-bottom: 10px
+    }
+
+    .menu-kick:before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--fire)
+    }
+
+    .menu-head {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+      max-width: 740px
+    }
+
+    .menu-head h2 {
+      font-size: clamp(42px, 5.2vw, 66px);
+      margin: 0;
+      line-height: .92;
+      transform: skewX(-6deg);
+      transform-origin: left center;
+      color: #fff;
+      white-space: nowrap
+    }
+
+    .menu-head h2 em {
+      font-style: normal;
+      background: linear-gradient(180deg, #ff9e2c 0%, #ff5e0e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .menu-sub {
+      padding-left: 22px;
+      border-left: 1px solid rgba(255, 255, 255, .22);
+      color: #d7c6b6;
+      font-size: 15px;
+      line-height: 1.55;
+      max-width: 290px;
+      margin: 0
+    }
+
+    .menu-sub b {
+      color: #ff9e2c;
+      font-weight: 700
+    }
+
+    .tools {
+      position: sticky;
+      top: 68px;
+      z-index: 40;
+      background: rgba(9, 6, 4, .9);
+      backdrop-filter: blur(14px);
+      padding: 14px 0 0;
+      border-bottom: 1px solid rgba(255, 145, 50, .28);
+      margin-bottom: 28px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .55)
+    }
+
+    .searchrow {
+      display: flex;
+      align-items: stretch;
+      background: rgba(16, 11, 8, .92);
+      border: 1px solid rgba(255, 145, 50, .32);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .5);
+      transition: border-color .2s, box-shadow .2s
+    }
+
+    .searchrow:focus-within {
+      border-color: rgba(255, 182, 39, .65);
+      box-shadow: 0 0 0 3px rgba(255, 120, 24, .14), 0 10px 28px rgba(0, 0, 0, .55)
+    }
+
+    .search {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 18px;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none
+    }
+
+    .search span {
+      color: #cbb8a8;
+      font-size: 18px;
+      display: grid;
+      place-items: center
+    }
+
+    .search input {
+      flex: 1;
+      background: none;
+      border: 0;
+      outline: 0;
+      color: var(--cream);
+      min-height: 48px;
+      font-size: 14.5px
+    }
+
+    .search input::placeholder {
+      color: #8d7663
+    }
+
+    .sortwrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+      border-left: 1px solid rgba(255, 145, 50, .24);
+      background: rgba(22, 15, 10, .65)
+    }
+
+    .sortwrap svg {
+      width: 16px;
+      height: 16px;
+      color: #cbb8a8;
+      flex: 0 0 16px
+    }
+
+    select {
+      background: transparent;
+      color: var(--cream);
+      border: 0;
+      border-radius: 0;
+      padding: 0 4px;
+      min-height: 48px;
+      font-weight: 700;
+      font-size: 13.5px;
+      outline: 0;
+      cursor: pointer
+    }
+
+    select option {
+      background: #16100c;
+      color: var(--cream)
+    }
+
+    .cats {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      margin-top: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 6px 4px 10px
+    }
+
+    .cats::-webkit-scrollbar {
+      display: none
+    }
+
+    .cats button {
+      position: relative;
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-width: 104px;
+      padding: 10px 14px;
+      border: 0;
+      border-right: 1px solid rgba(255, 255, 255, .08);
+      background: transparent;
+      color: #cbb8a8;
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1.2;
+      text-align: center;
+      transition: color .2s
+    }
+
+    .cats button:last-child {
+      border-right: 0
+    }
+
+    .cats button svg {
+      width: 22px;
+      height: 22px;
+      color: #b8a391;
+      transition: color .2s
+    }
+
+    .cats button:hover {
+      color: #fff
+    }
+
+    .cats button:hover svg {
+      color: var(--cheese)
+    }
+
+    .cats button.on {
+      color: #fff;
+      border-right-color: transparent
+    }
+
+    .cats button.on:before {
+      content: "";
+      position: absolute;
+      inset: 2px 4px;
+      background: linear-gradient(135deg, #ff9422 0%, #ff5e0e 100%);
+      border-radius: 10px;
+      transform: skewX(-12deg);
+      box-shadow: 0 6px 24px rgba(255, 103, 18, .52);
+      z-index: 0
+    }
+
+    .cats button.on>* {
+      position: relative;
+      z-index: 1;
+      color: #fff
+    }
+
+    .cats button.on svg {
+      color: #fff
+    }
+
+    .catname {
+      font-family: Anton, sans-serif;
+      text-transform: uppercase;
+      font-size: 28px;
+      margin: 40px 0 16px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      color: #fff;
+      letter-spacing: .02em
+    }
+
+    .catname:before {
+      content: "";
+      width: 5px;
+      height: 24px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #ffb627, #ff6712);
+      box-shadow: 0 0 12px rgba(255, 103, 18, .6)
+    }
+
+    .catname small {
+      font-family: Manrope;
+      font-size: 11px;
+      color: var(--cheese);
+      background: rgba(255, 150, 50, .1);
+      border: 1px solid rgba(255, 160, 60, .28);
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-weight: 800;
+      letter-spacing: .12em
+    }
+
+    .catname:after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 155, 60, .3), transparent)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px
+    }
+
+    .item {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(21, 14, 10, .95), rgba(12, 8, 6, .98));
+      border: 1px solid rgba(255, 155, 60, .22);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .45)
+    }
+
+    .item:hover {
+      border-color: rgba(255, 182, 39, .55);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, .6), 0 0 24px rgba(255, 103, 18, .15)
+    }
+
+    .item-img {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: #110a06
+    }
+
+    .item-img img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 50%;
+      image-orientation: from-image;
+      transition: transform .6s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .item:hover .item-img img {
+      transform: scale(1.06)
+    }
+
+    .item-img:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(8, 5, 3, .05) 45%, rgba(14, 9, 6, .92) 100%);
+      pointer-events: none
+    }
+
+    .item-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(15, 10, 7, .82);
+      border: 1px solid rgba(255, 170, 60, .38);
+      color: var(--cheese);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px)
+    }
+
+    .item-body {
+      padding: 14px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1
+    }
+
+    .item h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #fff
+    }
+
+    .item p {
+      margin: 0;
+      color: #b8a391;
+      font-size: 13px;
+      line-height: 1.5;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden
+    }
+
+    .item .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, .07)
+    }
+
+    .price b {
+      font-size: 17px;
+      color: #fff
+    }
+
+    .price s {
+      color: #8d7663;
+      font-size: 12.5px;
+      margin-left: 6px
+    }
+
+    .price small {
+      display: block;
+      color: var(--cheese);
+      font-weight: 800;
+      font-size: 10px;
+      letter-spacing: .1em
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 60px 20px;
+      border: 1px dashed rgba(255, 155, 60, .3);
+      border-radius: 20px;
+      background: rgba(16, 11, 8, .6)
+    }
+
+    .menu-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 34px
+    }
+
+    /* HOW + VISIT */
+    #how,
+    #visit {
+      position: relative;
+      overflow: hidden;
+      background: #070504
+    }
+
+    #how {
+      padding: 86px 0 24px;
+      background: radial-gradient(520px 380px at 0% 88%, rgba(255, 90, 12, .34) 0%, rgba(190, 50, 5, .14) 40%, transparent 70%), radial-gradient(620px 340px at 55% 40%, rgba(255, 110, 20, .06) 0%, transparent 65%), #060403
+    }
+
+    #visit {
+      padding: 6px 0 96px;
+      background: radial-gradient(640px 460px at 2% 52%, rgba(255, 95, 15, .36) 0%, rgba(180, 45, 5, .15) 42%, transparent 68%), radial-gradient(560px 360px at 92% 78%, rgba(255, 115, 21, .12) 0%, transparent 65%), #060403
+    }
+
+    .how-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-bottom: 28px
+    }
+
+    .how-pill-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px
+    }
+
+    .how-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      border-radius: 99px;
+      background: rgba(28, 16, 9, .92);
+      border: 1px solid rgba(255, 160, 60, .45);
+      color: #f5e2ce;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 0 18px rgba(255, 103, 18, .2), 0 4px 16px rgba(0, 0, 0, .45)
+    }
+
+    .how-pill svg {
+      width: 13px;
+      height: 13px;
+      color: var(--cheese)
+    }
+
+    .how-pill-line {
+      width: 220px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 160, 60, .75), transparent)
+    }
+
+    .how-head h2 {
+      font-size: clamp(34px, 4.2vw, 52px);
+      margin: 0;
+      line-height: .92;
+      transform: skewX(-6deg);
+      transform-origin: left center;
+      color: #fff
+    }
+
+    .how-head h2 .big {
+      display: block;
+      font-size: clamp(40px, 5vw, 62px)
+    }
+
+    .how-head h2 em {
+      font-style: normal;
+      background: linear-gradient(180deg, #ffa630 0%, #ff5e0e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .how-note {
+      max-width: 390px;
+      padding-left: 16px;
+      border-left: 2px solid var(--fire);
+      color: #cbb8a8;
+      font-size: 14px;
+      line-height: 1.6;
+      position: relative
+    }
+
+    .how-note:after {
+      content: "";
+      display: block;
+      width: 150px;
+      height: 2px;
+      margin-top: 10px;
+      background: linear-gradient(90deg, transparent, #ff7a18, transparent);
+      box-shadow: 0 0 12px rgba(255, 120, 24, .75)
+    }
+
+    .how {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px
+    }
+
+    .step {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 24px 20px;
+      border-radius: 18px;
+      background: radial-gradient(220px 120px at 18% 0%, rgba(255, 120, 24, .18) 0%, transparent 75%), linear-gradient(145deg, rgba(22, 14, 9, .94), rgba(11, 8, 5, .97));
+      border: 1px solid rgba(255, 155, 60, .3);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .58), inset 0 1px 0 rgba(255, 180, 90, .2);
+      transition: border-color .25s, box-shadow .25s
+    }
+
+    .step:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 18px;
+      right: 45%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, #ffb627, #ff6712, transparent);
+      box-shadow: 0 0 12px rgba(255, 140, 36, .8)
+    }
+
+    .step:hover {
+      border-color: rgba(255, 182, 39, .58);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, .65), 0 0 28px rgba(255, 103, 18, .2)
+    }
+
+    .step-num {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      width: 24px;
+      height: 24px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, #ffb627 0%, #ff6712 100%);
+      color: #1a0d02;
+      font-family: Manrope, sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 14px rgba(255, 115, 21, .65)
+    }
+
+    .step-ico {
+      width: 54px;
+      height: 54px;
+      flex: 0 0 54px;
+      display: grid;
+      place-items: center;
+      color: #ff7b1c;
+      margin-top: 14px;
+      filter: drop-shadow(0 0 14px rgba(255, 103, 18, .45))
+    }
+
+    .step-body {
+      flex: 1;
+      min-width: 0
+    }
+
+    .step h3 {
+      font-family: Anton, sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      font-size: 21px;
+      margin: 0 0 5px;
+      color: #fff;
+      letter-spacing: .02em
+    }
+
+    .step p {
+      color: #b7a393;
+      line-height: 1.5;
+      margin: 0;
+      font-size: 13px
+    }
+
+    .step-go {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 150, 60, .4);
+      display: grid;
+      place-items: center;
+      color: #ffb627;
+      font-size: 13px;
+      background: rgba(255, 120, 24, .08)
+    }
+
+    .visit {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 18px;
+      align-items: stretch
+    }
+
+    .visit .photo {
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 420px;
+      position: relative;
+      border: 1.5px solid rgba(255, 165, 55, .52);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, .7), 0 0 38px rgba(255, 103, 18, .26)
+    }
+
+    .visit .photo:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(380px 260px at 8% 92%, rgba(255, 95, 15, .28) 0%, transparent 70%), linear-gradient(180deg, transparent 65%, rgba(10, 5, 3, .55) 100%);
+      pointer-events: none
+    }
+
+    .visit .photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.06) saturate(1.12)
+    }
+
+    .visit .box {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(260px 140px at 22% 0%, rgba(255, 120, 24, .14) 0%, transparent 75%), linear-gradient(145deg, rgba(20, 13, 8, .95), rgba(10, 7, 5, .98));
+      border: 1px solid rgba(255, 155, 60, .32);
+      border-radius: 20px;
+      padding: 30px 32px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, .7)
+    }
+
+    .visit .box:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 40%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, #ffb627, #ff6712, transparent);
+      box-shadow: 0 0 12px rgba(255, 140, 36, .8)
+    }
+
+    .visit-bg-mark {
+      position: absolute;
+      right: 18px;
+      bottom: 0;
+      height: 86%;
+      width: auto;
+      max-width: 44%;
+      object-fit: contain;
+      pointer-events: none;
+      opacity: .22;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 55%, transparent 100%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 55%, transparent 100%)
+    }
+
+    .visit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      border-radius: 99px;
+      background: rgba(255, 140, 40, .1);
+      border: 1px solid rgba(255, 160, 60, .42);
+      color: var(--cheese);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      box-shadow: 0 0 16px rgba(255, 103, 18, .18)
+    }
+
+    .visit h2 {
+      font-size: clamp(34px, 4vw, 52px);
+      margin: 0 0 18px;
+      line-height: .94;
+      color: #fff;
+      position: relative;
+      z-index: 1
+    }
+
+    .visit h2 em {
+      font-style: normal;
+      background: linear-gradient(180deg, #ff9e2c 0%, #ff5e0e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .vrow {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      font-size: 14px;
+      line-height: 1.55
+    }
+
+    .vrow svg {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+      color: #ff8c2e;
+      margin-top: 3px
+    }
+
+    .vrow b {
+      flex: 0 0 76px;
+      color: #b8a391;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding-top: 1px
+    }
+
+    .vrow span {
+      color: #f3e6d8;
+      font-weight: 600
+    }
+
+    .vrow a {
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none
+    }
+
+    .vrow a:hover {
+      color: var(--cheese)
+    }
+
+    .visit .ctas {
+      position: relative;
+      z-index: 1;
+      margin-top: 20px
+    }
+
+    footer {
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 140, 40, .24);
+      padding: 64px 0 0;
+      background:
+        radial-gradient(460px 320px at 0% 88%, rgba(255, 95, 15, .26) 0%, rgba(160, 40, 5, .1) 42%, transparent 72%),
+        radial-gradient(460px 320px at 100% 82%, rgba(255, 105, 18, .28) 0%, rgba(160, 40, 5, .1) 42%, transparent 72%),
+        #060403
+    }
+
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.4fr .85fr .85fr 1.25fr;
+      gap: 0;
+      padding-bottom: 44px
+    }
+
+    .foot-col {
+      padding: 0 28px;
+      border-left: 1px solid rgba(255, 140, 40, .22)
+    }
+
+    .foot-col:first-child {
+      padding-left: 0;
+      border-left: 0
+    }
+
+    .foot-col:last-child {
+      padding-right: 0
+    }
+
+    .foot-logo {
+      height: 52px;
+      width: auto;
+      display: block;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 4px 16px rgba(255, 120, 24, .28))
+    }
+
+    .foot-desc {
+      color: #bfa996;
+      font-size: 13.5px;
+      line-height: 1.65;
+      max-width: 280px;
+      margin: 0 0 20px
+    }
+
+    .foot-socials {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .foot-socials a {
+      width: 36px;
+      height: 36px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 145, 50, .38);
+      background: rgba(255, 120, 24, .06);
+      color: #ff9c2a;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      transition: all .2s
+    }
+
+    .foot-socials a:hover {
+      background: linear-gradient(135deg, #ffb627, #ff6712);
+      color: #1a0d02;
+      border-color: transparent;
+      box-shadow: 0 0 18px rgba(255, 103, 18, .45)
+    }
+
+    .foot-socials svg {
+      width: 15px;
+      height: 15px
+    }
+
+    .foot-h {
+      font-family: Manrope, sans-serif;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #fff;
+      margin: 0 0 18px;
+      position: relative;
+      padding-bottom: 10px
+    }
+
+    .foot-h:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 44px;
+      height: 2px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #ff6712, #ffb627);
+      box-shadow: 0 0 10px rgba(255, 115, 21, .7)
+    }
+
+    .foot-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .foot-links a {
+      color: #cbb8a8;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: color .2s, transform .2s
+    }
+
+    .foot-links a:before {
+      content: "›";
+      color: #ff8c2e;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1
+    }
+
+    .foot-links a:hover {
+      color: #fff;
+      transform: translateX(3px)
+    }
+
+    .foot-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px
+    }
+
+    .foot-crow {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #d6c4b3;
+      font-size: 13.5px;
+      line-height: 1.4;
+      text-decoration: none
+    }
+
+    .foot-crow:hover {
+      color: #fff
+    }
+
+    .foot-ci {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 145, 50, .42);
+      background: rgba(255, 120, 24, .08);
+      color: #ff9c2a;
+      display: grid;
+      place-items: center
+    }
+
+    .foot-ci svg {
+      width: 14px;
+      height: 14px
+    }
+
+    .foot-sub {
+      display: flex;
+      align-items: stretch;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 145, 50, .34);
+      background: rgba(16, 11, 8, .92)
+    }
+
+    .foot-sub input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: 0;
+      outline: 0;
+      color: var(--cream);
+      padding: 0 14px;
+      min-height: 44px;
+      font-size: 13px
+    }
+
+    .foot-sub input::placeholder {
+      color: #937d6a
+    }
+
+    .foot-sub button {
+      width: 48px;
+      min-height: 44px;
+      border: 0;
+      background: linear-gradient(135deg, #ffb627 0%, #ff6712 100%);
+      color: #1a0d02;
+      display: grid;
+      place-items: center;
+      transition: filter .2s
+    }
+
+    .foot-sub button:hover {
+      filter: brightness(1.1)
+    }
+
+    .foot-sub button svg {
+      width: 18px;
+      height: 18px
+    }
+
+    .foot-bottom {
+      border-top: 1px solid rgba(255, 140, 40, .32);
+      padding: 18px 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap
+    }
+
+    .foot-copy {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: #bfa996
+    }
+
+    .foot-copy .sep {
+      width: 1px;
+      height: 16px;
+      background: rgba(255, 140, 40, .35)
+    }
+
+    .foot-mood {
+      font-family: "Brush Script MT", "Segoe Script", Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+      color: #ff9c2a;
+      letter-spacing: .01em
+    }
+
+    .foot-pay {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      color: #f3e6d8
+    }
+
+    .foot-mc {
+      display: inline-flex;
+      align-items: center
+    }
+
+    .foot-mc i {
+      width: 16px;
+      height: 16px;
+      border-radius: 99px;
+      display: inline-block;
+      background: #eb001b
+    }
+
+    .foot-mc i:last-child {
+      background: #f79e1b;
+      margin-left: -7px;
+      opacity: .92
+    }
+
+    .foot-amex {
+      background: #2b72b8;
+      color: #fff;
+      font-size: 8.5px;
+      line-height: 1.05;
+      padding: 3px 5px;
+      border-radius: 3px;
+      text-align: center;
+      letter-spacing: .02em
+    }
+
+    @media(max-width:960px) {
+      .foot-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px
+      }
+
+      .foot-col {
+        padding: 0;
+        border-left: 0
+      }
+    }
+
+    @media(max-width:560px) {
+      .foot-grid {
+        grid-template-columns: 1fr;
+        gap: 28px
+      }
+
+      .foot-bottom {
+        flex-direction: column;
+        align-items: flex-start
+      }
+
+      .foot-copy .sep {
+        display: none
+      }
+    }
+
+    /* DRAWER + MODAL */
+    .scrim {
+      position: fixed;
+      inset: 0;
+      background: #000a;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: .3s
+    }
+
+    .scrim.on {
+      opacity: 1;
+      pointer-events: auto
+    }
+
+    drawer {
+      position: fixed;
+      z-index: 90;
+      top: 0;
+      right: 0;
+      height: 100dvh;
+      width: min(440px, 100vw);
+      background: #16100c;
+      border-left: 1px solid var(--line);
+      transform: translateX(105%);
+      visibility: hidden;
+      transition: transform .38s cubic-bezier(.2, .8, .2, 1), visibility 0s .4s;
+      display: none;
+      flex-direction: column
+    }
+
+    drawer.on {
+      transform: none;
+      visibility: visible;
+      display: flex;
+      animation: slidein .35s cubic-bezier(.2, .8, .2, 1)
+    }
+
+    @keyframes slidein {
+      from {
+        transform: translateX(60px);
+        opacity: .4
+      }
+    }
+
+    .dhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .dhead h3 {
+      font-family: Anton, sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      font-size: 24px;
+      margin: 0
+    }
+
+    .x {
+      width: 40px;
+      height: 40px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--cream);
+      font-size: 17px
+    }
+
+    .dbody {
+      flex: 1;
+      overflow: auto;
+      padding: 18px 22px
+    }
+
+    .dfoot {
+      padding: 18px 22px calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      border-top: 1px solid var(--line);
+      background: #120d0a
+    }
+
+    .line {
+      display: flex;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid #2a1e15
+    }
+
+    .line h4 {
+      margin: 0;
+      font-size: 15px
+    }
+
+    .line small {
+      color: var(--muted);
+      display: block;
+      line-height: 1.5;
+      margin-top: 3px
+    }
+
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 9px
+    }
+
+    .qty button {
+      width: 36px;
+      height: 36px;
+      min-height: 36px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: var(--panel2);
+      color: var(--cream);
+      font-weight: 800
+    }
+
+    .qty b {
+      min-width: 30px;
+      text-align: center
+    }
+
+    .tot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--muted);
+      padding: 4px 0
+    }
+
+    .tot.grand {
+      color: var(--cream);
+      font-size: 19px;
+      font-weight: 800;
+      border-top: 1px solid var(--line);
+      margin-top: 8px;
+      padding-top: 12px
+    }
+
+    .tot .save {
+      color: var(--cheese);
+      font-weight: 800
+    }
+
+    .wide {
+      width: 100%;
+      margin-top: 14px
+    }
+
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 6px 0 16px
+    }
+
+    .seg button {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--muted);
+      border-radius: 14px;
+      font-weight: 800;
+      min-height: 50px;
+      padding: 6px
+    }
+
+    .seg button.on {
+      background: var(--cheese);
+      color: #211203;
+      border-color: var(--cheese)
+    }
+
+    label.f {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 14px 0 7px
+    }
+
+    .inp {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--cream);
+      padding: 13px 15px;
+      min-height: 50px
+    }
+
+    .note {
+      font-size: 12.5px;
+      color: #9a7f68;
+      line-height: 1.6
+    }
+
+    .err {
+      color: #ff9d7a;
+      font-size: 13.5px;
+      font-weight: 700;
+      min-height: 20px;
+      margin-top: 10px
+    }
+
+    .modal {
+      position: fixed;
+      z-index: 95;
+      inset: 0;
+      display: none;
+      place-items: end center;
+      padding: 0
+    }
+
+    .modal.on {
+      display: grid
+    }
+
+    .sheet {
+      background: #18110d;
+      border: 1px solid var(--line);
+      width: min(560px, 100vw);
+      max-height: 92dvh;
+      overflow: auto;
+      border-radius: 26px 26px 0 0;
+      padding: 26px 24px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))
+    }
+
+    @media(min-width:700px) {
+      .modal {
+        place-items: center;
+        padding: 20px
+      }
+
+      .sheet {
+        border-radius: 26px
+      }
+    }
+
+    .sheet h3 {
+      font-family: Anton, sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      font-size: 32px;
+      margin: 4px 0 6px;
+      line-height: 1
+    }
+
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: var(--cream);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-top: 8px;
+      font-weight: 700;
+      min-height: 52px
+    }
+
+    .opt i {
+      width: 20px;
+      height: 20px;
+      border-radius: 99px;
+      border: 2px solid #6b513d;
+      flex: 0 0 20px
+    }
+
+    .opt.on {
+      border-color: var(--cheese)
+    }
+
+    .opt.on i {
+      background: var(--cheese);
+      border-color: var(--cheese)
+    }
+
+    .opt span {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 120;
+      left: 50%;
+      bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      transform: translate(-50%, 80px);
+      background: var(--cheese);
+      color: #211203;
+      font-weight: 800;
+      padding: 14px 22px;
+      border-radius: 99px;
+      transition: .35s;
+      box-shadow: 0 18px 44px #000a;
+      max-width: 92vw;
+      text-align: center
+    }
+
+    .toast.on {
+      transform: translate(-50%, 0)
+    }
+
+    /* ORDER TYPE / LOCATION MODAL */
+    .loc-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(5, 3, 2, .82);
+      backdrop-filter: blur(10px)
+    }
+
+    .loc-modal.on {
+      display: grid;
+      animation: fadein .25s ease
+    }
+
+    @keyframes fadein {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    .loc-card {
+      position: relative;
+      width: min(460px, 100%);
+      background: radial-gradient(280px 140px at 50% 0%, rgba(255, 120, 24, .18) 0%, transparent 75%), linear-gradient(155deg, #19110c 0%, #0d0806 100%);
+      border: 1px solid rgba(255, 155, 60, .34);
+      border-radius: 26px;
+      padding: 30px 26px 26px;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, .8), 0 0 40px rgba(255, 103, 18, .14)
+    }
+
+    .loc-card:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 28px;
+      right: 28px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, #ffb627, #ff6712, transparent);
+      box-shadow: 0 0 12px rgba(255, 140, 36, .8)
+    }
+
+    .loc-x {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      min-height: 36px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 155, 60, .28);
+      background: rgba(255, 255, 255, .04);
+      color: var(--cream);
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      transition: border-color .2s, background .2s
+    }
+
+    .loc-x:hover {
+      border-color: var(--cheese);
+      background: rgba(255, 140, 40, .15)
+    }
+
+    .loc-brand {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px
+    }
+
+    .loc-brand svg {
+      width: 48px;
+      height: 48px;
+      filter: drop-shadow(0 0 14px rgba(255, 140, 26, .45))
+    }
+
+    .loc-brand b {
+      font-family: Anton, sans-serif;
+      font-weight: 400;
+      font-size: 20px;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: #fff
+    }
+
+    .loc-brand b span {
+      color: var(--cheese)
+    }
+
+    .loc-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      margin: 0 0 14px
+    }
+
+    .loc-tabs {
+      display: inline-flex;
+      gap: 10px;
+      margin-bottom: 20px
+    }
+
+    .loc-tabs button {
+      min-height: 42px;
+      padding: 0 24px;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 14px;
+      border: 1px solid rgba(255, 155, 60, .32);
+      background: rgba(24, 16, 11, .85);
+      color: #cbb8a8;
+      transition: all .2s
+    }
+
+    .loc-tabs button:hover {
+      color: #fff;
+      border-color: var(--cheese)
+    }
+
+    .loc-tabs button.on {
+      background: linear-gradient(135deg, #ffb627 0%, #ff6712 100%);
+      border-color: transparent;
+      color: #1a0d02;
+      box-shadow: 0 4px 18px rgba(255, 103, 18, .4)
+    }
+
+    .loc-sub {
+      font-size: 14px;
+      font-weight: 700;
+      color: #e6d5c3;
+      margin: 0 0 12px
+    }
+
+    .loc-gps {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 18px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 155, 60, .32);
+      background: rgba(255, 140, 40, .08);
+      color: var(--cream);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      transition: border-color .2s, background .2s
+    }
+
+    .loc-gps:hover {
+      border-color: var(--cheese);
+      background: rgba(255, 140, 40, .16)
+    }
+
+    .loc-gps svg {
+      width: 16px;
+      height: 16px;
+      color: var(--cheese)
+    }
+
+    .loc-lbl {
+      display: block;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      color: var(--cheese);
+      margin: 0 0 8px
+    }
+
+    .loc-sel {
+      width: 100%;
+      background: rgba(16, 11, 8, .96);
+      color: var(--cream);
+      border: 1px solid rgba(255, 155, 60, .32);
+      border-radius: 99px;
+      padding: 0 18px;
+      min-height: 48px;
+      font-size: 14px;
+      font-weight: 600;
+      outline: 0
+    }
+
+    .loc-sel:focus {
+      border-color: var(--cheese)
+    }
+
+    .loc-branch-box {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(24, 16, 11, .85);
+      border: 1px solid rgba(255, 155, 60, .32);
+      color: #e6d5c3;
+      font-size: 13.5px;
+      line-height: 1.5
+    }
+
+    .loc-branch-box b {
+      display: block;
+      color: #fff;
+      font-size: 14.5px;
+      margin-bottom: 3px
+    }
+
+    .loc-submit {
+      width: 100%;
+      margin-top: 18px;
+      min-height: 48px;
+      border: 0;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 15px;
+      background: linear-gradient(135deg, #ffb627 0%, #ff6712 100%);
+      color: #1a0d02;
+      box-shadow: 0 6px 24px rgba(255, 103, 18, .38);
+      transition: opacity .2s, transform .2s
+    }
+
+    .loc-submit:disabled {
+      background: #2d221a;
+      color: #7f6a58;
+      box-shadow: none;
+      cursor: not-allowed
+    }
+
+    .loc-submit:not(:disabled):hover {
+      transform: translateY(-1px)
+    }
+
+    .reveal {
+      opacity: 1
+    }
+
+    @media(max-width:1080px) {
+      .menu-banner-art {
+        width: min(280px, 32vw);
+        opacity: .85
+      }
+
+      .menu-head {
+        max-width: 66vw
+      }
+
+      .how {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    @media(max-width:900px) {
+      nav {
+        padding: max(12px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px));
+        gap: 10px
+      }
+
+      .navlinks {
+        display: none
+      }
+
+      .cartbtn {
+        margin-left: auto;
+        padding: 4px 5px 4px 14px;
+        font-size: 13px
+      }
+
+      .chapter {
+        left: 20px;
+        right: 56px;
+        width: auto;
+        top: auto;
+        bottom: 6vh;
+        transform: none
+      }
+
+      .nav-logo {
+        height: 32px
+      }
+
+      .cartbtn {
+        white-space: nowrap
+      }
+
+      .chapter h1,
+      .chapter h2 {
+        font-size: clamp(44px, 13vw, 68px)
+      }
+
+      .chapter[data-c="0"] h1 {
+        font-size: clamp(42px, 11.5vw, 62px)
+      }
+
+      .chapter p {
+        font-size: 15px;
+        margin-top: 13px
+      }
+
+      #stage {
+        background: radial-gradient(700px 520px at 50% 34%, #3d1c08, #1c110a 46%, #0b0908 78%)
+      }
+
+      #stage:after {
+        height: 46vh;
+        background: linear-gradient(transparent, #0b0908d9 62%, #0b0908)
+      }
+
+      .chapno {
+        display: none
+      }
+
+      .scrollhint {
+        display: none
+      }
+
+      .sig {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 230px
+      }
+
+      .card.tall {
+        grid-column: span 2;
+        grid-row: auto;
+        height: 330px
+      }
+
+      .grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .how {
+        grid-template-columns: 1fr
+      }
+
+      .visit {
+        grid-template-columns: 1fr
+      }
+
+      .visit .photo {
+        min-height: 280px
+      }
+
+      .strip-pill {
+        grid-template-columns: 1fr 1fr;
+        border-radius: 26px;
+        padding: 22px
+      }
+
+      .stat {
+        padding-left: 0;
+        border-left: 0
+      }
+
+      .menu-banner {
+        padding: 52px 0 20px
+      }
+
+      .menu-banner-art {
+        width: 220px;
+        opacity: .42;
+        right: -16px
+      }
+
+      .menu-head {
+        max-width: 100%;
+        gap: 16px
+      }
+
+      .menu-sub {
+        padding-left: 16px;
+        font-size: 14px;
+        max-width: 100%
+      }
+
+      section {
+        padding: 64px 0
+      }
+
+      .tools {
+        top: 58px
+      }
+    }
+
+    @media(max-width:640px) {
+      .wrap {
+        padding: 0 max(16px, env(safe-area-inset-left, 0px))
+      }
+
+      .search input,
+      .inp,
+      .foot-sub input,
+      .loc-sel {
+        font-size: 16px
+      }
+
+      .cats,
+      .dbody {
+        -webkit-overflow-scrolling: touch
+      }
+
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      .sig {
+        grid-template-columns: 1fr
+      }
+
+      .card.tall {
+        grid-column: auto;
+        height: 300px
+      }
+
+      .menu-banner-art {
+        display: none
+      }
+
+      .menu-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 20px
+      }
+
+      .menu-head h2 {
+        white-space: normal;
+        font-size: clamp(36px, 11vw, 50px)
+      }
+
+      .menu-sub {
+        border-left: 2px solid var(--fire);
+        padding-left: 12px
+      }
+
+      .searchrow {
+        flex-direction: column;
+        border-radius: 14px
+      }
+
+      .sortwrap {
+        border-left: 0;
+        border-top: 1px solid rgba(255, 145, 50, .22);
+        padding: 0 14px;
+        justify-content: space-between
+      }
+
+      .sortwrap select {
+        width: 100%
+      }
+
+      .cats button {
+        min-width: 86px;
+        padding: 9px 10px;
+        font-size: 11.5px
+      }
+
+      .catname {
+        font-size: 24px;
+        margin: 30px 0 12px
+      }
+
+      .strip-pill {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 22px 20px;
+        border-radius: 22px
+      }
+
+      .visit .box {
+        padding: 24px 20px
+      }
+
+      .visit-bg-mark {
+        max-width: 56%;
+        opacity: .16
+      }
+
+      .how-head {
+        gap: 16px
+      }
+
+      .how-pill-line {
+        width: 90px
+      }
+
+      .step {
+        padding: 20px 16px;
+        gap: 12px
+      }
+
+      .loc-card {
+        padding: 26px 18px 22px;
+        border-radius: 22px
+      }
+
+      .loc-tabs {
+        display: flex;
+        width: 100%
+      }
+
+      .loc-tabs button {
+        flex: 1
+      }
+
+      .foot-bottom {
+        padding-bottom: max(22px, env(safe-area-inset-bottom, 0px))
+      }
+
+      .rail {
+        right: 6px
+      }
+    }
+
+    @media(max-width:420px) {
+      .ctas {
+        gap: 10px
+      }
+
+      .btn {
+        min-height: 46px;
+        padding: 0 18px;
+        font-size: 13.5px
+      }
+
+      .chapter {
+        left: 16px;
+        right: 42px;
+        bottom: 4vh
+      }
+
+      .chapter[data-c="0"] h1 {
+        font-size: clamp(36px, 11vw, 48px)
+      }
+
+      .card .info {
+        left: 14px;
+        right: 14px;
+        bottom: 14px
+      }
+
+      .card h3 {
+        font-size: 22px
+      }
+
+      .card.tall h3 {
+        font-size: 26px
+      }
+
+      .item-body {
+        padding: 12px 14px 14px
+      }
+
+      .price b {
+        font-size: 16px
+      }
+
+      .step-go {
+        display: none
+      }
+
+      .step-ico {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px
+      }
+
+      .vrow b {
+        flex-basis: 60px
+      }
+
+      .vrow span {
+        word-break: break-word;
+        min-width: 0
+      }
+
+      .foot-crow span:last-child {
+        word-break: break-word
+      }
+    }
+
+    @media(max-height:520px) and (max-width:920px) {
+      .chapter {
+        bottom: 3vh
+      }
+
+      .chapter h1,
+      .chapter h2,
+      .chapter[data-c="0"] h1 {
+        font-size: clamp(30px, 7vh, 46px)
+      }
+
+      .chapter p {
+        font-size: 13.5px;
+        margin-top: 8px;
+        line-height: 1.45
+      }
+
+      .ctas {
+        margin-top: 12px
+      }
+
+      .offer,
+      .hero-badge {
+        display: none
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .marquee div,
+      .scrollhint:after {
+        animation: none
+      }
+
+      html {
+        scroll-behavior: auto
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a class="logo" href="#top" aria-label="Charcoal and Cheese home">
+      <img class="nav-logo" src="assets/logo.png" alt="Charcoal &amp; Cheese — Where Flavour Meets Fire">
+    </a>
+    <div class="navlinks"><a href="#signatures">Signatures</a><a href="#menu">Menu</a><a href="#how">Ordering</a><a
+        href="#visit">Visit</a></div>
+    <button class="cartbtn" id="openCart">Your order <span class="cart-badge"><svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 7h12l1 13H5L6 7Z" />
+          <path d="M9 7a3 3 0 0 1 6 0" />
+        </svg><i id="cartCount">0</i></span></button>
+  </nav>
+
+  <div id="film">
+    <div id="stage">
+      <div class="hero-arcs" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+          <defs>
+            <linearGradient id="arcG1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff8c1a" stop-opacity="0" />
+              <stop offset=".5" stop-color="#ffb627" stop-opacity=".55" />
+              <stop offset="1" stop-color="#ff6712" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="arcG2" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffb627" stop-opacity=".45" />
+              <stop offset=".6" stop-color="#ff6712" stop-opacity=".18" />
+              <stop offset="1" stop-color="#ff6712" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M1040 -40 C1230 140, 1290 360, 1180 620 C1100 790, 930 890, 740 930" stroke="url(#arcG1)"
+            stroke-width="1.6" />
+          <path d="M1480 180 C1290 220, 1190 380, 1260 580 C1310 720, 1410 810, 1500 860" stroke="url(#arcG2)"
+            stroke-width="1.4" />
+          <path d="M880 790 C1060 720, 1260 720, 1460 800" stroke="url(#arcG1)" stroke-width="1.5" />
+        </svg>
+      </div>
+      <div class="grain"></div>
+      <div class="chapno" id="chapNo">01</div>
+      <article class="chapter" data-c="0">
+        <div class="hero-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12.5 2.2c.3 2.5-1 4.2-2.4 5.7-1.2 1.3-2.1 2.4-2.1 4.2a4 4 0 0 0 8 0c0-1.5-.6-2.8-1.4-4 .9.3 1.9 1.1 2.5 2.1A7 7 0 0 1 12 21a7 7 0 0 1-7-7c0-3.4 2.1-5.8 4-7.8 1.3-1.4 2.6-2.7 3.5-4Z" />
+          </svg>Premium <span>Quality</span></div>
+        <h1>Where<br>flavour<br>meets <em>fire.</em></h1>
+        <div class="hero-streak" aria-hidden="true"></div>
+        <p>Charcoal-grilled burgers, steaks and cheese-loaded pizzas built over real fire, a few minutes from your door
+          in NFC.</p>
+        <div class="ctas"><a class="btn fire" href="#menu">Order now <span class="ic" aria-hidden="true">→</span></a><a
+            class="btn ghost" href="#signatures">See the signatures <span class="ic" aria-hidden="true">▶</span></a>
+        </div>
+        <div class="offer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" />
+            <circle cx="7" cy="7" r="1.2" fill="currentColor" />
+          </svg>10% off every online order</div>
+      </article>
+      <article class="chapter" data-c="1">
+        <div class="kick">Chapter 01 The fire</div>
+        <h2>It starts<br>with <em>aag.</em></h2>
+        <p>No shortcuts, no flat-top grey. The grill is lit, the coals go white-hot, and everything that follows carries
+          that first kiss of smoke.</p>
+      </article>
+      <article class="chapter" data-c="2">
+        <div class="kick">Chapter 02 The charcoal</div>
+        <h2>Smoke does<br>the <span class="yl">seasoning.</span></h2>
+        <p>A proper char on the patty, edges that crackle, juices that stay where they belong. That is the whole point
+          of the name on the door.</p>
+      </article>
+      <article class="chapter" data-c="3">
+        <div class="kick">Chapter 03 The cheese</div>
+        <h2>Then comes<br>the <span class="yl">pull.</span></h2>
+        <p>Melted over the heat, never under a lamp — on the burgers, through the pizza crust, all over the loaded
+          fries.</p>
+      </article>
+      <article class="chapter" data-c="4">
+        <div class="kick">Chapter 04 Your plate</div>
+        <h2>Stacked.<br><em>Yours.</em></h2>
+        <p>40 dishes, 13 categories, one branch in NFC Phase 1. Browse first — we only ask where it is going when you
+          are ready to order.</p>
+        <div class="ctas"><a class="btn fire" href="#menu">Build my order →</a></div>
+      </article>
+      <div class="rail" id="rail" aria-label="Story chapters"></div>
+      <div class="scrollhint"><span class="scroll-pill" aria-hidden="true"></span><span class="scroll-label">Scroll the
+          story</span></div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div id="mq"></div>
+  </div>
+
+  <section id="signatures">
+    <div class="wrap">
+      <div class="sig-head reveal">
+        <div>
+          <span class="sig-pill">Our Menu</span>
+          <h2 class="display">The ones<br>people <em>come back</em> for</h2>
+        </div>
+        <div class="sig-right">
+          <p>Every bite is a reason to return. From flame-grilled classics to loaded favorites — we've got your cravings
+            covered.</p>
+          <a class="sig-arrow" href="#menu" aria-label="View full menu">→</a>
+        </div>
+      </div>
+      <div class="sig" id="sigGrid"></div>
+    </div>
+  </section>
+
+  <section class="strip">
+    <div class="strip-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 220" preserveAspectRatio="none" fill="none">
+        <defs>
+          <linearGradient id="waveG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ff6712" stop-opacity=".1" />
+            <stop offset=".16" stop-color="#ffb627" stop-opacity=".9" />
+            <stop offset=".5" stop-color="#ff6712" stop-opacity=".25" />
+            <stop offset=".84" stop-color="#ffb627" stop-opacity=".9" />
+            <stop offset="1" stop-color="#ff6712" stop-opacity=".1" />
+          </linearGradient>
+        </defs>
+        <path d="M-40 165 C140 85, 250 185, 440 150 C660 110, 820 120, 1020 155 C1210 188, 1320 90, 1480 140"
+          stroke="url(#waveG)" stroke-width="2.2" />
+      </svg>
+    </div>
+    <div class="wrap reveal">
+      <div class="strip-pill">
+        <div class="strip-brand">
+          <div class="strip-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12.5 2.2c.3 2.3-1 3.9-2.3 5.2-1.1 1.2-1.9 2.2-1.9 3.8a3.7 3.7 0 0 0 7.4 0c0-1.4-.5-2.5-1.3-3.6.8.3 1.7 1 2.2 1.9A6.4 6.4 0 0 1 12 19.2a6.4 6.4 0 0 1-6.4-6.4c0-3.1 1.9-5.3 3.7-7.1 1.2-1.3 2.4-2.5 3.2-3.5ZM5 20.5h14v1.8H5v-1.8Z" />
+            </svg>
+          </div>
+          <h2 class="display">One grill.<br><em>Zero forced</em><br>pop-ups.</h2>
+        </div>
+        <div class="stat"><b>40+</b><span>dishes on the menu</span></div>
+        <div class="stat"><b>13</b><span>categories, steaks to mocktails</span></div>
+        <div class="stat"><b>10%</b><span>off when you order online</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="menu-banner">
+      <div class="menu-banner-art" aria-hidden="true"><img src="assets/menu-burger.png" alt="" loading="lazy"
+          decoding="async"></div>
+      <div class="wrap">
+        <div class="menu-kick">Our Menu</div>
+        <div class="menu-head reveal">
+          <h2 class="display">The full <em>menu</em></h2>
+          <p class="menu-sub">Explore our delicious selection of <b>charcoal-grilled</b> favourites.</p>
+        </div>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="wrap menu-tools-wrap">
+        <div class="searchrow">
+          <div class="search"><span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg></span><input id="q" type="search" placeholder="Search steaks, smash burger, pizza, mojito…"
+              aria-label="Search the menu"></div>
+          <div class="sortwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" aria-hidden="true">
+              <path d="M4 6h16M7 12h10M10 18h4" />
+            </svg><select id="sort" aria-label="Sort menu">
+              <option value="">Menu order</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+            </select></div>
+        </div>
+        <div class="cats" id="cats"></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div id="menuList"></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="how-head reveal">
+        <div>
+          <div class="how-pill-row">
+            <span class="how-pill"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12.5 2.2c.3 2.5-1 4.2-2.4 5.7-1.2 1.3-2.1 2.4-2.1 4.2a4 4 0 0 0 8 0c0-1.5-.6-2.8-1.4-4 .9.3 1.9 1.1 2.5 2.1A7 7 0 0 1 12 21a7 7 0 0 1-7-7c0-3.4 2.1-5.8 4-7.8 1.3-1.4 2.6-2.7 3.5-4Z" />
+              </svg>Our Process</span>
+            <span class="how-pill-line" aria-hidden="true"></span>
+          </div>
+          <h2 class="display">Ordering<span class="big"><em>without</em> the fight</span></h2>
+        </div>
+        <p class="how-note">The old site demanded your location before showing a single dish. This one earns the order
+          first.</p>
+      </div>
+      <div class="how">
+        <div class="step reveal">
+          <span class="step-num">01</span>
+          <div class="step-ico" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="20" r="1.5" />
+              <circle cx="17" cy="20" r="1.5" />
+              <path d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6" />
+            </svg></div>
+          <div class="step-body">
+            <h3>Browse freely</h3>
+            <p>Full menu, real prices and the 10% online discount up front. No account or modal wall.</p>
+          </div>
+          <span class="step-go" aria-hidden="true">›</span>
+        </div>
+        <div class="step reveal">
+          <span class="step-num">02</span>
+          <div class="step-ico" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2.5" />
+              <path d="M2 10h20" />
+              <path d="M6 15h4" />
+            </svg></div>
+          <div class="step-body">
+            <h3>Make it yours</h3>
+            <p>Pick a size, add extra cheese or patty, and leave a note for the kitchen.</p>
+          </div>
+          <span class="step-go" aria-hidden="true">›</span>
+        </div>
+        <div class="step reveal">
+          <span class="step-num">03</span>
+          <div class="step-ico" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6.5" cy="17.5" r="2.5" />
+              <circle cx="17.5" cy="17.5" r="2.5" />
+              <path d="M9 17.5h6M14 6h3l2 5h-5V6Zm-9 9 2.5-6H12v6" />
+            </svg></div>
+          <div class="step-body">
+            <h3>Honest totals</h3>
+            <p>Delivery or pickup, cash or card, with tax explained clearly before you confirm.</p>
+          </div>
+          <span class="step-go" aria-hidden="true">›</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="visit">
+        <div class="photo reveal"><img src="assets/steak.jpg" alt="Steak searing over open charcoal flames"
+            loading="lazy" decoding="async"></div>
+        <div class="box reveal">
+          <img class="visit-bg-mark" src="assets/minar-e-pakistan.png" alt="" aria-hidden="true" loading="lazy"
+            decoding="async">
+          <div class="visit-pill">★ Find the fire</div>
+          <h2 class="display">NFC Phase 1,<br><em>Lahore</em></h2>
+          <div class="vrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z" />
+              <circle cx="12" cy="11" r="2.2" />
+            </svg><b>Branch</b><span>Jahangir Arcade, Plaza 49, Commercial Area, NFC Phase 1, Lahore</span></div>
+          <div class="vrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <path
+                d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L9 10.9a16 16 0 0 0 4.1 4.1l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
+            </svg><b>Phone</b><span><a href="tel:4237825411">4237825411</a></span></div>
+          <div class="vrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+            </svg><b>Order</b><span>Delivery in the NFC area, or pickup from the counter. Cash and card both
+              accepted.</span></div>
+          <div class="vrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+            </svg><b>Online</b><span><a href="https://charcoalandcheese.pk/" target="_blank"
+                rel="noopener">charcoalandcheese.pk</a> — 10% off online orders</span></div>
+          <div class="ctas"><a class="btn fire"
+              href="https://www.google.com/maps/search/?api=1&query=31.430843,74.256792" target="_blank"
+              rel="noopener">Get directions <span class="ic" aria-hidden="true">›</span></a><a class="btn ghost"
+              href="#menu">Order pickup <span class="ic" aria-hidden="true">▶</span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <a class="logo" href="#top" aria-label="Charcoal and Cheese home"><img class="foot-logo" src="assets/logo.png" alt="Charcoal &amp; Cheese" loading="lazy" decoding="async"></a>
+          <p class="foot-desc">Premium charcoal-grilled food, crafted with passion and served with love.</p>
+          <div class="foot-socials" aria-label="Social links">
+            <a href="https://charcoalandcheese.pk/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1Z"/></svg></a>
+            <a href="https://charcoalandcheese.pk/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://charcoalandcheese.pk/" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.5 2.4 2.1 4 4.5 4.3v3.1c-1.7 0-3.2-.5-4.5-1.4v6.2a5.5 5.5 0 1 1-4.8-5.4v3.2a2.4 2.4 0 1 0 1.7 2.3V3h3.1Z"/></svg></a>
+            <a href="https://charcoalandcheese.pk/" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9A28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8ZM10 15V9l5.2 3-5.2 3Z"/></svg></a>
+            <a href="https://www.google.com/maps/search/?api=1&query=31.430843,74.256792" target="_blank" rel="noopener" aria-label="Google"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.3 11.2H12v3.3h5.3c-.5 2.4-2.5 3.9-5.3 3.9a6.4 6.4 0 1 1 0-12.8c1.7 0 3.2.6 4.3 1.7l2.5-2.5A9.8 9.8 0 0 0 12 2.2a9.8 9.8 0 1 0 0 19.6c5.6 0 9.4-4 9.4-9.5 0-.4 0-.8-.1-1.1Z"/></svg></a>
+          </div>
+        </div>
+        <div class="foot-col">
+          <h4 class="foot-h">Quick Links</h4>
+          <ul class="foot-links">
+            <li><a href="#menu">Our Menu</a></li>
+            <li><a href="#signatures">Signatures</a></li>
+            <li><a href="#how">Ordering</a></li>
+            <li><a href="#visit">Visit Us</a></li>
+            <li><a href="https://charcoalandcheese.pk/" target="_blank" rel="noopener">Official Site</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4 class="foot-h">Our Menu</h4>
+          <ul class="foot-links">
+            <li><a href="#menu">Burgers</a></li>
+            <li><a href="#menu">Pizzas</a></li>
+            <li><a href="#menu">Steaks</a></li>
+            <li><a href="#menu">Continental</a></li>
+            <li><a href="#menu">More</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4 class="foot-h">Get In Touch</h4>
+          <div class="foot-contact">
+            <a class="foot-crow" href="https://www.google.com/maps/search/?api=1&query=31.430843,74.256792" target="_blank" rel="noopener"><span class="foot-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span>Jahangir Arcade, Plaza 49, NFC Phase 1, Lahore</span></a>
+            <a class="foot-crow" href="tel:4237825411"><span class="foot-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L9 10.9a16 16 0 0 0 4.1 4.1l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span><span>4237825411</span></a>
+            <a class="foot-crow" href="mailto:charcoalncheese@gmail.com"><span class="foot-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span>charcoalncheese@gmail.com</span></a>
+          </div>
+          <form class="foot-sub" onsubmit="event.preventDefault();toast('Subscribed for Charcoal &amp; Cheese special offers!');this.reset();">
+            <input type="email" placeholder="Subscribe for special offers..." aria-label="Email for special offers" required>
+            <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 3 3 10.2l7.3 2.9L13.2 21 21 3Zm-9.6 8.9L7.6 10.4 17.5 6.5l-6.1 5.4Z"/></svg></button>
+          </form>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <div class="foot-copy">
+          <span>© 2026 Charcoal &amp; Cheese. All rights reserved.</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span class="foot-mood">Good Food. Great Mood.</span>
+        </div>
+        <div class="foot-pay" aria-label="Accepted payments">
+          <span style="font-style:italic;font-size:15px;letter-spacing:.03em">VISA</span>
+          <span class="foot-mc" aria-label="Mastercard"><i></i><i></i></span>
+          <span class="foot-amex">AMERICAN<br>EXPRESS</span>
+          <span style="font-size:14px;font-weight:700">Pay</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="scrim" id="scrim"></div>
+  <drawer id="drawer" aria-label="Your order">
+    <div class="dhead">
+      <h3 id="dTitle">Your order</h3><button class="x" id="closeCart" aria-label="Close">✕</button>
+    </div>
+    <div class="dbody" id="dBody"></div>
+    <div class="dfoot" id="dFoot"></div>
+  </drawer>
+  <div class="modal" id="modal">
+    <div class="sheet" id="sheet"></div>
+  </div>
+  <div class="loc-modal" id="locModal" role="dialog" aria-modal="true" aria-labelledby="locTitle">
+    <div class="loc-card">
+      <button class="loc-x" id="locClose" aria-label="Close">✕</button>
+      <div class="loc-brand">
+        <img class="loc-logo" src="assets/logo.png" alt="Charcoal &amp; Cheese">
+      </div>
+      <p class="loc-title" id="locTitle">Select your order type</p>
+      <div class="loc-tabs" id="locTabs">
+        <button type="button" data-mode="Delivery" class="on">Delivery</button>
+        <button type="button" data-mode="Pickup">Pick-Up</button>
+      </div>
+      <div id="locDeliveryPane">
+        <p class="loc-sub">Please select your location</p>
+        <button type="button" class="loc-gps" id="locGps">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="7" />
+            <circle cx="12" cy="12" r="2.2" />
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+          </svg>
+          <span id="locGpsTxt">Use Current Location</span>
+        </button>
+        <label class="loc-lbl" for="locArea">Select City / Region</label>
+        <select class="loc-sel" id="locArea">
+          <option value="">Select City / Region</option>
+          <option value="NFC Phase 1, Lahore">NFC Phase 1, Lahore</option>
+          <option value="NFC Phase 2, Lahore">NFC Phase 2, Lahore</option>
+          <option value="Valencia Town, Lahore">Valencia Town, Lahore</option>
+          <option value="Wapda Town, Lahore">Wapda Town, Lahore</option>
+          <option value="Johar Town, Lahore">Johar Town, Lahore</option>
+          <option value="DHA Rahbar, Lahore">DHA Rahbar, Lahore</option>
+          <option value="Lake City, Lahore">Lake City, Lahore</option>
+          <option value="Bahria Town, Lahore">Bahria Town, Lahore</option>
+        </select>
+      </div>
+      <div id="locPickupPane" style="display:none">
+        <p class="loc-sub">Pickup branch</p>
+        <div class="loc-branch-box">
+          <b>Charcoal &amp; Cheese — NFC Phase 1</b>
+          Jahangir Arcade, Plaza 49, Commercial Area, NFC Phase 1, Lahore · Tel: 4237825411
+        </div>
+      </div>
+      <button type="button" class="loc-submit" id="locConfirm" disabled>Select</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/three.min.js"></script>
+  <script>
+    "use strict";
+    /* ============ DATA — live menu, charcoalandcheese.pk ============ */
+    var MENU = [["Steaks", [["Aromatic Atlas Steak", 1799, "2 filled of grilled chicken served with mildly spicy marocon sauce", "https://api.egora.pk/v1/images/8765a285274e15ac7beb0467aaea69a7"], ["The Royal Mushroom", 1699, "2 filled of grilled chicken served with mild black pepper sauce", "https://api.egora.pk/v1/images/8a6242378fccfe811161acca3a998e92"]]], ["Continental", [["A LA FAIRY PASTA", 1429, "Creamy signature house pasta finished with herbs and melted cheese.", "https://api.egora.pk/v1/images/3bb72d29fe9adbf3facbec59c472af56"], ["Cordun Bleu", 1649, "120gm 2 crispy cheese filled chicken roll with smoky flavour, finished with our rich moroccan sauce", "https://api.egora.pk/v1/images/c0bf1d9e2a1070c44f0033f7e2e9a9e2"], ["Fish n Chips", 1319, "100gm 2x fish fillet crispy spicy and addictive with crunchy fries and chilli kick in every bite", "https://api.egora.pk/v1/images/4d60123f02db71891d973c5fe49efa5e"]]], ["Premium Beef Burger", [["Mushroom Majesty", 1499, "120gm Double Beef", "https://api.egora.pk/v1/images/081f095e9f554e49dc16b8d426a723df", { t: "burger" }]]], ["Beef Grilled Burgers", [["Snow Zesty", 1199, "120gm of double beef with double cheese with sirarcha sauce and jalapeno", "https://api.egora.pk/v1/images/6e5236c37a92044faeaa6eafb48bd017", { t: "burger" }], ["Cheese Strom", 1199, "120gm of double beef with stuffed cheese patty and tengy sauce", "https://api.egora.pk/v1/images/550e67fefe0ec09f805f4d0ac1ac9aa9", { t: "burger" }]]], ["Smash Burger", [["Oklahoma Smash", 769, "Crispy-edged 100gm beef smasher on a buttery bun, dripping with double cheese and smooth jalapeno cream", "https://api.egora.pk/v1/images/f31b4009783373c0dc0c0eb4255eb7a8", { v: [["S", 769], ["D", 989]], t: "burger" }], ["Sriracha Drizzled", 824, "100gm beef smash, double cheese sriracha fire, smash that turns up the heat", "https://api.egora.pk/v1/images/77fc9ab6f664dc51cb16b3d0bb1ebfba", { v: [["S", 824], ["D", 1044]], t: "burger" }]]], ["Chicken Grilled Burgers", [["Wild Peri", 714, "160gm of breast of chicken with peri peri sauce", "https://api.egora.pk/v1/images/bfe65d4ffa0afa46c4ee6cc647f4cce0", { v: [["S", 714], ["D", 914]], t: "burger" }], ["Cheesy Yard", 799, "160gm of breast of chicken with bologra slice and tengy sauce", "https://api.egora.pk/v1/images/0a1336044bc16162f898c242aa1c7e3b", { v: [["S", 799], ["D", 999]], t: "burger" }], ["Mild Layers", 714, "160gm of breast of chicken with mild sauce", "https://api.egora.pk/v1/images/c792f638b8c525dc12fb4bf999fe6b60", { v: [["S", 714], ["D", 914]], t: "burger" }]]], ["Fried Burgers", [["Crisp'X Stack", 549, "Fried chicken fillet with mild sauce", "https://api.egora.pk/v1/images/477953aaad4a19053724090720719ff5", { t: "burger" }], ["Zinger Ringer", 599, "Fried thai fillet with chipotle", "https://api.egora.pk/v1/images/bc0f969bf32c27356860a4ce89d80ae2", { t: "burger" }], ["FireVille Zinger", 714, "Fried thai fillet with nashville sauce", "https://api.egora.pk/v1/images/4d005f6216ff7f28f939a6c0139b777f", { t: "burger" }], ["Fish Burger", 1099, "Fish Burger", "assets/burger.jpg", { t: "burger" }]]], ["Classic Pizza", [["Fajita Chicken Pizza", 649, "Smoky fajita chicken, peppers and melted mozzarella.", "https://api.egora.pk/v1/images/688e30ec3eff25ea5221c08fd3f03df8", { v: [["Small", 649], ["Medium", 1199], ["Large", 1899], ["XL", 2499]], t: "pizza" }], ["Tandoori Tikka Pizza", 649, "Tandoori tikka spice on a bubbling cheese base.", "https://api.egora.pk/v1/images/f80eafc0af219cac69f61dda0c098659", { v: [["Small", 649], ["Medium", 1199], ["Large", 1899], ["XL", 2499]], t: "pizza" }], ["Creamy Mughlai Pizza", 649, "Rich mughlai cream sauce, chicken and extra cheese.", "https://api.egora.pk/v1/images/bf83a750133b8c1fad03c85e12c0e953", { v: [["Small", 649], ["Medium", 1199], ["Large", 1899], ["XL", 2499]], t: "pizza" }], ["Supreme Chicken Pizza", 649, "Loaded supreme chicken with peppers, olives and cheese.", "https://api.egora.pk/v1/images/fad88f0e595d7747f9be780781f843c6", { v: [["Small", 649], ["Medium", 1199], ["Large", 1899], ["XL", 2499]], t: "pizza" }]]], ["Signature Pizza", [["CNC Special Pizza", 1319, "Our house signature pizza, loaded end to end.", "https://api.egora.pk/v1/images/30f4c03ac0cf91c88a75d1f576d16c25", { v: [["Medium", 1319], ["Large", 2099], ["XL", 2749]], t: "pizza" }], ["Kabab Crust Pizza", 2099, "Seekh kabab baked right into the golden crust.", "https://api.egora.pk/v1/images/9f1568a022a17c01e1d231ba83c36b61", { v: [["Medium", 1319], ["Large", 2099], ["XL", 2749]], t: "pizza" }], ["Stuffed Chicken Pizza", 2099, "Cheese and chicken sealed inside every crust edge.", "https://api.egora.pk/v1/images/1b71f7e05b2278e5eaa22ae19fc8b969", { v: [["Medium", 1319], ["Large", 2099], ["XL", 2749]], t: "pizza" }]]], ["Wraps", [["Zinger Smoked Tortilla", 799, "160gm Zinger Breast of Chicken with bbq sauce", "https://api.egora.pk/v1/images/d931e651cd520dd7524752c702a76075"], ["Mexican Tortilla", 749, "160gm Grilled Breast of Chicken with black pepper and signature sauce", "https://api.egora.pk/v1/images/ac4ff6acf79cf1aece4d2d4a3a52460b"]]], ["Grilled Sandwich", [["Grilled Sandwich", 799, "160gm breast of chicken with BBQ Chipotle Sauce", "https://api.egora.pk/v1/images/bbda422e5d2ef58589b2ad680502dc8d"]]], ["Fries", [["Fries", 274, "Crispy golden fries, salted just right.", "https://api.egora.pk/v1/images/fe640a40fdc1ff99153f948e13814bce"], ["Masala Fries", 349, "Crispy fries dusted with our house masala blend.", "https://api.egora.pk/v1/images/a750c2206040880656abb08a309b87eb"], ["Loaded Fries", 749, "Loaded with melted cheese, chicken and signature sauces.", "https://api.egora.pk/v1/images/22268d70dfc7e62697a5ec957a767bcf"]]], ["Kid's Menu", [["Nuggets", 516, "9pcs plain nuggets", "https://api.egora.pk/v1/images/61f7a5b964fb210e9cd40fc96fda6c48"], ["Kids Deal 1", 549, "9pcs nuggets with medium fries and juice", "https://api.egora.pk/v1/images/3b502d8dbc068af79dfb451d47045a2a"], ["Kids Deal 2", 749, "Grillzilla with medium fries and juice", "https://api.egora.pk/v1/images/67e14734aa416d6109ac823221f511d0"]]], ["Bites Side", [["Dynamic Bites", 599, "Dynamic Bites", "https://api.egora.pk/v1/images/16192b5421bfccd9a7f71bcb6e6dca4c", { v: [["3pcs", 599], ["5pcs", 899]] }], ["Chicken Strips", 599, "Chicken Strips", "https://api.egora.pk/v1/images/91568e684ea8d1c6a774cbf2856e0cf0", { v: [["3pcs", 599], ["5pcs", 899]] }]]], ["Add ons", [["Bologna Slice", 100, "Extra bologna slice add-on.", "https://api.egora.pk/v1/images/863ef8f83eee3b57e785cad95aae4be2"], ["Cheese Slice", 70, "Extra melted cheese slice.", "https://api.egora.pk/v1/images/c2f3d3bfd4bbda38dfdeeeec005654b6"], ["Chipotle Dip", 150, "Smoky house chipotle dip.", "https://api.egora.pk/v1/images/e27876c685836fb33fec0b02b808a77e"], ["Peri Peri Dip", 150, "Fiery peri peri dipping sauce.", "https://api.egora.pk/v1/images/e27876c685836fb33fec0b02b808a77e"], ["Garlic Mayo Dip", 105, "Creamy garlic mayo dip.", "https://api.egora.pk/v1/images/e27876c685836fb33fec0b02b808a77e"], ["White Mashroom Sauce", 250, "Rich creamy mushroom sauce.", "https://api.egora.pk/v1/images/e27876c685836fb33fec0b02b808a77e"]]], ["Soft Drinks & Water", [["Drink 350ml", 150, "Chilled soft drink 350ml.", "https://api.egora.pk/v1/images/4e689dc148dee5c742dd42d6dce4c8bd", { v: [["Coke", 150], ["Sprite", 150]] }], ["Water Small", 100, "Chilled mineral water.", "https://api.egora.pk/v1/images/d347d4d64123c5b4b3d8c8b49b761cd6"], ["Water Large", 150, "Chilled large mineral water.", "https://api.egora.pk/v1/images/d347d4d64123c5b4b3d8c8b49b761cd6"], ["Drink 500ML", 200, "Chilled 500ml soft drink.", "https://api.egora.pk/v1/images/f92219f03fa97c83cf59862deffe02af", { v: [["Coke 500 ML", 200]] }]]], ["MOJITO SPECIALS", [["Strawberry Mojito", 290, "Refreshing strawberry mint mojito.", "https://api.egora.pk/v1/images/003e465e75788d0d23d7a40bf617ce23"], ["Passion Mojito", 290, "Tropical passionfruit mint mojito.", "https://api.egora.pk/v1/images/8bdb1f3763397efe745acf8e2bc3832f"], ["Classic Mojito..", 250, "Crisp lime and fresh mint mojito.", "assets/classic-mojito.jpg"], ["Basil Mojito", 250, "Fresh basil and citrus cooler.", "https://api.egora.pk/v1/images/996251b61fc862c265db2fdde644bdb7"], ["American Blueberry", 299, "Icy blueberry mojito cooler.", "https://api.egora.pk/v1/images/24464c1e40486f9919dc71594461f8f1"]]], ["DETOX (COLD)", [["ABC", 450, "(Apple, Beetroot, Carrot)", "https://api.egora.pk/v1/images/283fa4b5801ab9e8673dbcbe7a600aa9"], ["Bye Bye Doctor...", 450, "(Apple, Ginger, Fresh Mint)", "assets/mocktail.png"], ["Green Garden...", 550, "(Apple, Celery, Spinach, Cucumber, Lemon Juice)", "https://api.egora.pk/v1/images/2f19cf899642f39d7ef3cd4ec06ef643"], ["Seasonal Fruit Juices", 399, "Freshly pressed seasonal fruit juice.", "https://api.egora.pk/v1/images/ac18f90103008da5fb02082958da909c"]]]];
+    var ADDONS = { pizza: [["Extra Cheese", 299], ["Extra Chicken", 399], ["Extra Topping", 599]], burger: [["Extra Cheese", 119], ["Fries", 299], ["Nuggets · 3 pcs", 299], ["Extra Patty", 449]] };
+    var ITEMS = []; MENU.forEach(function (c) { c[1].forEach(function (i) { ITEMS.push({ id: ITEMS.length, cat: c[0], name: i[0], price: i[1], desc: i[2], img: i[3], opt: i[4] || {} }) }) });
+    var rs = function (n) { return "Rs. " + Math.round(n).toLocaleString("en-PK") };
+    var off = function (n) { return Math.floor(n * .9) };
+    var $ = function (s) { return document.querySelector(s) };
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) }
+    var toastT; function toast(m) { var t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove("on") }, 2400) }
+
+    /* marquee */
+    var words = "Charcoal grilled <b>✦</b> Cheese loaded <b>✦</b> 10% off online <b>✦</b> NFC Phase 1 Lahore <b>✦</b> Steaks · Pizza · Burgers <b>✦</b> ";
+    $("#mq").innerHTML = "<span>" + words.repeat(2) + "</span><span>" + words.repeat(2) + "</span>";
+
+    /* signatures */
+    var SIG = [["CNC Special Pizza", "assets/pizza.jpg", "Pure cheese. Pure happiness.", "4.9", "12k+ reviews", "tall", "A pizza slice lifting away with a long melted cheese pull", "Most Loved", "CNC Special Pizza"],
+    ["Big Daddy Burger", "assets/burger.jpg", "Bigger. Better. Tastier.", "4.8", "8k+ reviews", "", "A tall beef cheeseburger with melted cheese on a dark background", "", "Mushroom Majesty"],
+    ["T-Bone Steak", "assets/steak.jpg", "Grilled to perfection.", "4.8", "6k+ reviews", "", "Steak searing over open flames", "", "Aromatic Atlas Steak"],
+    ["Alfredo Pasta", "assets/pasta.jpg", "Creamy. Classic. Delicious.", "4.7", "5k+ reviews", "", "Creamy alfredo pasta against a dark background", "", "A LA FAIRY PASTA"],
+    ["Loaded Cheese Fries", "assets/fries.jpg", "Loaded with flavor.", "4.7", "4k+ reviews", "", "Loaded fries covered in melted cheese and sauce", "", "Loaded Fries"]];
+    $("#sigGrid").innerHTML = SIG.map(function (s) {
+      var i = ITEMS.filter(function (x) { return x.name === s[0] })[0] || ITEMS.filter(function (x) { return x.name === s[8] })[0] || ITEMS[0];
+      return '<article class="card ' + s[5] + ' reveal"><img src="' + s[1] + '" alt="' + esc(s[6]) + '" loading="lazy" decoding="async">'
+        + (s[7] ? '<span class="card-badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.5 2.2c.3 2.5-1 4.2-2.4 5.7-1.2 1.3-2.1 2.4-2.1 4.2a4 4 0 0 0 8 0c0-1.5-.6-2.8-1.4-4 .9.3 1.9 1.1 2.5 2.1A7 7 0 0 1 12 21a7 7 0 0 1-7-7c0-3.4 2.1-5.8 4-7.8 1.3-1.4 2.6-2.7 3.5-4Z"/></svg>' + esc(s[7]) + '</span>' : '')
+        + '<div class="shade"></div><div class="info"><div><h3>' + esc(s[0]) + '</h3><p class="cdesc">' + esc(s[2]) + '</p><div class="meta"><span class="rate"><b>★</b> ' + s[3] + ' <span>(' + s[4] + ')</span></span><span class="pr"><b>' + rs(off(i.price)) + '</b><s>' + rs(i.price) + '</s></span></div></div><button class="add" data-add="' + i.id + '">Add <i>+</i></button></div></article>'
+    }).join("");
+
+    /* ============ MENU ============ */
+    var activeCat = "All";
+    function catIcon(c) {
+      var l = c.toLowerCase();
+      if (l === "all") return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>';
+      if (l.indexOf("steak") > -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 13c0-4 3.5-7 8.5-7 3.5 0 6 2 6 5 0 4-4 7-9 7-3.3 0-5.5-2-5.5-5Z"/><circle cx="14.5" cy="11" r="1.5"/></svg>';
+      if (l.indexOf("continental") > -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 7v3M10 7h4"/></svg>';
+      if (l.indexOf("pizza") > -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 3.5 19.5c5.2 2 11.8 2 17 0L12 3Z"/><circle cx="11" cy="13" r="1"/><circle cx="14" cy="15.5" r="1"/></svg>';
+      if (l.indexOf("fries") > -1 || l.indexOf("bites") > -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 11h12l-1.5 9h-9L6 11ZM8 11V5M11 11V4M14 11V5M16 11V6"/></svg>';
+      if (l.indexOf("wrap") > -1 || l.indexOf("sandwich") > -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m7 17 10-10c1.5-1.5 3.5.5 2 2L9 19c-1.5 1.5-3.5-.5-2-2Z"/></svg>';
+      if (l.indexOf("drink") > -1 || l.indexOf("mojito") > -1 || l.indexOf("detox") > -1) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 8h10l-1.2 12H8.2L7 8ZM12 8V4l3-1"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 11a7 5.5 0 0 1 14 0H5ZM4 14.5h16M5 17.5h14c0 1.5-1.5 2.5-3 2.5H8c-1.5 0-3-1-3-2.5Z"/></svg>';
+    }
+    $("#cats").innerHTML = ["All"].concat(MENU.map(function (c) { return c[0] })).map(function (c) { return '<button data-cat="' + esc(c) + '" class="' + (c === "All" ? "on" : "") + '">' + catIcon(c) + '<span>' + esc(c) + '</span></button>' }).join("");
+    function itemCard(i) {
+      var tag = i.opt && i.opt.v ? i.opt.v.length + " sizes" : "10% off";
+      return '<article class="item"><div class="item-img"><img src="' + esc(i.img) + '" alt="' + esc(i.name) + '" loading="lazy" decoding="async"><span class="item-tag">' + tag + '</span></div><div class="item-body"><h3>' + esc(i.name) + '</h3><p>' + esc(i.desc || "Freshly prepared to order from our live kitchen.") + '</p><div class="row"><div class="price"><small>10% ONLINE PRICE</small><b>' + rs(off(i.price)) + '</b><s>' + rs(i.price) + '</s></div><button class="add" data-add="' + i.id + '">Add <i>+</i></button></div></div></article>';
+    }
+    function fitMenuImgs() {
+      document.querySelectorAll("#menuList .item-img img").forEach(function (im) {
+        function err() { if (im.dataset.fb) return; im.dataset.fb = "1"; var isDrink = /drink|mojito|detox|juice|water/i.test(im.alt || ""); im.src = isDrink ? "assets/mocktail.png" : "assets/burger.jpg" }
+        if (im.complete && !im.naturalWidth) err(); else im.addEventListener("error", err, { once: true });
+      });
+    }
+    var showAllMenu = false;
+    function renderMenu() {
+      var q = $("#q").value.trim().toLowerCase(), sort = $("#sort").value;
+      var list = ITEMS.filter(function (i) { return (activeCat === "All" || i.cat === activeCat) && (!q || (i.name + " " + i.cat + " " + i.desc).toLowerCase().indexOf(q) > -1) });
+      if (!list.length) {
+        $("#menuList").innerHTML = '<div class="empty"><h3 class="display" style="font-size:26px;margin:0 0 8px">Nothing on the grill by that name</h3>Try “zinger”, “steak” or clear the search.<br><br><button class="btn ghost" id="clearQ">Clear search</button></div>';
+        $("#clearQ").onclick = function () { $("#q").value = ""; activeCat = "All"; syncCats(); renderMenu() }; return
+      }
+      if (sort) {
+        list = list.slice().sort(function (a, b) { return sort === "low" ? a.price - b.price : b.price - a.price });
+        $("#menuList").innerHTML = '<div class="catname">' + list.length + ' dishes<small>' + (sort === "low" ? "LOWEST FIRST" : "HIGHEST FIRST") + '</small></div><div class="grid">' + list.map(itemCard).join("") + "</div>"; fitMenuImgs(); return
+      }
+      if (activeCat === "All" && !q && !showAllMenu && list.length > 9) {
+        var preview = list.slice(0, 9), rem = list.length - 9;
+        $("#menuList").innerHTML = '<div class="catname">Featured Menu<small>9 OF ' + list.length + ' DISHES</small></div><div class="grid">' + preview.map(itemCard).join("") + '</div>'
+          + '<div class="menu-more-wrap"><button class="btn fire" id="menuMoreBtn">More Items (' + rem + ' more) <span class="ic" aria-hidden="true">↓</span></button></div>';
+        $("#menuMoreBtn").onclick = function () { showAllMenu = true; renderMenu() };
+        fitMenuImgs(); return;
+      }
+      var html = ""; MENU.forEach(function (c) {
+        var items = list.filter(function (i) { return i.cat === c[0] });
+        if (items.length) html += '<div class="catname">' + esc(c[0]) + '<small>' + items.length + (items.length > 1 ? " DISHES" : " DISH") + '</small></div><div class="grid">' + items.map(itemCard).join("") + "</div>"
+      });
+      if (activeCat === "All" && !q && showAllMenu && list.length > 9) {
+        html += '<div class="menu-more-wrap"><button class="btn ghost" id="menuLessBtn">Show Less <span class="ic" aria-hidden="true">↑</span></button></div>';
+      }
+      $("#menuList").innerHTML = html;
+      var lb = $("#menuLessBtn"); if (lb) lb.onclick = function () { showAllMenu = false; renderMenu(); document.getElementById("menu").scrollIntoView({ behavior: "smooth" }) };
+      fitMenuImgs();
+    }
+    function syncCats() { document.querySelectorAll("#cats button").forEach(function (b) { b.classList.toggle("on", b.dataset.cat === activeCat) }) }
+    $("#cats").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; activeCat = b.dataset.cat; syncCats(); renderMenu() });
+    $("#q").addEventListener("input", renderMenu); $("#sort").addEventListener("change", renderMenu);
+    renderMenu();
+
+    /* ============ ITEM SHEET ============ */
+    var cur = null, sel = { v: 0, adds: {}, qty: 1 };
+    function openItem(id) { cur = ITEMS[id]; sel = { v: 0, adds: {}, qty: 1 }; drawSheet(); $("#modal").classList.add("on"); $("#scrim").classList.add("on") }
+    function unitPrice() {
+      var p = cur.opt.v ? cur.opt.v[sel.v][1] : cur.price;
+      (ADDONS[cur.opt.t] || []).forEach(function (a, ix) { if (sel.adds[ix]) p += a[1] }); return p
+    }
+    function drawSheet() {
+      var h = '<div style="display:flex;justify-content:space-between;gap:14px"><div><div class="kick" style="margin:0">' + esc(cur.cat) + '</div><h3>' + esc(cur.name) + '</h3><p class="note" style="font-size:14.5px">' + esc(cur.desc) + '</p></div><button class="x" id="mX" aria-label="Close">✕</button></div>';
+      if (cur.opt.v) { h += '<label class="f">Size</label>' + cur.opt.v.map(function (v, ix) { return '<button class="opt ' + (sel.v === ix ? "on" : "") + '" data-v="' + ix + '"><i></i>' + v[0] + '<span>' + rs(off(v[1])) + ' <s>' + rs(v[1]) + '</s></span></button>' }).join("") }
+      var ads = ADDONS[cur.opt.t] || [];
+      if (ads.length) { h += '<label class="f">Add-ons · optional</label>' + ads.map(function (a, ix) { return '<button class="opt ' + (sel.adds[ix] ? "on" : "") + '" data-a="' + ix + '"><i></i>' + a[0] + '<span>+ ' + rs(a[1]) + '</span></button>' }).join("") }
+      h += '<label class="f" for="noteIn">Note for the kitchen</label><input class="inp" id="noteIn" placeholder="Extra sauce, no onions…" value="' + esc(sel.note || "") + '">'
+        + '<div style="display:flex;gap:12px;align-items:center;margin-top:20px"><div class="qty" style="margin:0"><button id="qm" aria-label="Fewer">−</button><b>' + sel.qty + '</b><button id="qp" aria-label="More">+</button></div>'
+        + '<button class="btn fire" id="mAdd" style="flex:1">Add to order · ' + rs(off(unitPrice()) * sel.qty) + '</button></div>'
+        + '<p class="note" style="margin:12px 0 0">10% online discount applied. Tax is shown, and explained, at checkout.</p>';
+      $("#sheet").innerHTML = h;
+      $("#mX").onclick = closeAll;
+      $("#sheet").querySelectorAll("[data-v]").forEach(function (b) { b.onclick = function () { sel.note = $("#noteIn").value; sel.v = +b.dataset.v; drawSheet() } });
+      $("#sheet").querySelectorAll("[data-a]").forEach(function (b) { b.onclick = function () { sel.note = $("#noteIn").value; sel.adds[b.dataset.a] = !sel.adds[b.dataset.a]; drawSheet() } });
+      $("#qm").onclick = function () { sel.note = $("#noteIn").value; sel.qty = Math.max(1, sel.qty - 1); drawSheet() };
+      $("#qp").onclick = function () { sel.note = $("#noteIn").value; sel.qty = Math.min(20, sel.qty + 1); drawSheet() };
+      $("#mAdd").onclick = function () {
+        var ads2 = (ADDONS[cur.opt.t] || []).filter(function (a, ix) { return sel.adds[ix] }).map(function (a) { return a[0] });
+        cart.push({ name: cur.name, variant: cur.opt.v ? cur.opt.v[sel.v][0] : "", adds: ads2, note: $("#noteIn").value.trim(), qty: sel.qty, unit: unitPrice() });
+        closeAll(); syncCart(); toast(cur.name + " added — " + cartCount() + " item" + (cartCount() > 1 ? "s" : "") + " in your order");
+      };
+    }
+    document.addEventListener("click", function (e) { var b = e.target.closest("[data-add]"); if (b) openItem(+b.dataset.add) });
+
+    /* ============ CART + CHECKOUT ============ */
+    var cart = [], step = "cart", order = { type: "Delivery", pay: "Cash", name: "", phone: "", address: "" };
+    (function () {
+      var lm = $("#locModal"), mode = "Delivery", area = $("#locArea"), btn = $("#locConfirm"),
+        delPane = $("#locDeliveryPane"), pickPane = $("#locPickupPane");
+      function syncLoc() {
+        $("#locTabs").querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.dataset.mode === mode) });
+        delPane.style.display = mode === "Delivery" ? "block" : "none";
+        pickPane.style.display = mode === "Pickup" ? "block" : "none";
+        btn.disabled = (mode === "Delivery" && !area.value);
+      }
+      function closeLoc() { lm.classList.remove("on") }
+      $("#locTabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; mode = b.dataset.mode; syncLoc() });
+      area.addEventListener("change", syncLoc);
+      $("#locClose").onclick = closeLoc;
+      lm.addEventListener("click", function (e) { if (e.target === lm) closeLoc() });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLoc() });
+      $("#locGps").onclick = function () {
+        var txt = $("#locGpsTxt");
+        if (!navigator.geolocation) { toast("Location not supported — choose your area below"); return }
+        txt.textContent = "Detecting location…";
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          var coords = "Current GPS (" + pos.coords.latitude.toFixed(4) + ", " + pos.coords.longitude.toFixed(4) + ")";
+          if (!area.querySelector('option[value="' + coords + '"]')) {
+            var o = document.createElement("option"); o.value = coords; o.textContent = "Current Location — Lahore (" + pos.coords.latitude.toFixed(3) + ", " + pos.coords.longitude.toFixed(3) + ")";
+            area.insertBefore(o, area.options[1]);
+          }
+          area.value = coords; txt.textContent = "Location detected"; syncLoc();
+        }, function () {
+          txt.textContent = "Use Current Location";
+          toast("Could not access GPS — please select your area below");
+        }, { timeout: 8000 });
+      };
+      btn.onclick = function () {
+        order.type = mode;
+        if (mode === "Delivery") order.address = area.value;
+        closeLoc();
+        toast(mode === "Pickup" ? "Pick-Up from NFC Phase 1 selected" : "Delivery to " + area.value + " selected");
+      };
+      syncLoc();
+      lm.classList.add("on");
+    })();
+    function cartCount() { return cart.reduce(function (s, i) { return s + i.qty }, 0) }
+    function totals() {
+      var sub = cart.reduce(function (s, i) { return s + i.unit * i.qty }, 0), disc = sub * .1, tax = (sub - disc) * (order.pay === "Card" ? .08 : .16);
+      return { sub: sub, disc: disc, tax: tax, grand: sub - disc + tax }
+    }
+    function syncCart() { $("#cartCount").textContent = cartCount() }
+    function closeAll() { $("#modal").classList.remove("on"); $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on") }
+    $("#scrim").onclick = closeAll; $("#closeCart").onclick = closeAll;
+    $("#modal").addEventListener("click", function (e) { if (e.target === this) closeAll() });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll() });
+    $("#openCart").onclick = function () { step = "cart"; drawCart(); $("#drawer").classList.add("on"); $("#scrim").classList.add("on") };
+    function totalsHTML() {
+      var t = totals();
+      return '<div class="tot"><span>Subtotal</span><span>' + rs(t.sub) + '</span></div>'
+        + '<div class="tot"><span>Online order · 10% off</span><span class="save">− ' + rs(t.disc) + '</span></div>'
+        + '<div class="tot"><span>Tax · ' + (order.pay === "Card" ? "8% on card" : "16% on cash") + '</span><span>' + rs(t.tax) + '</span></div>'
+        + '<div class="tot grand"><span>Total</span><span>' + rs(t.grand) + '</span></div>'
+        + '<p class="note" style="margin:8px 0 0">Card payments are taxed at 8%, cash at 16% — that is why the total moves when you switch. No surprises at the counter.</p>'
+    }
+    function drawCart() {
+      $("#dTitle").textContent = step === "cart" ? "Your order" : "Checkout";
+      if (!cart.length) {
+        $("#dBody").innerHTML = '<div class="empty" style="margin-top:20px"><h3 class="display" style="font-size:24px;margin:0 0 8px">The grill is waiting</h3>Nothing here yet — the Big Daddy is a strong place to start.</div>';
+        $("#dFoot").innerHTML = '<button class="btn fire wide" id="goMenu">Browse the menu</button>';
+        $("#goMenu").onclick = function () { closeAll(); document.getElementById("menu").scrollIntoView({ behavior: "smooth" }) }; return
+      }
+      if (step === "cart") {
+        $("#dBody").innerHTML = cart.map(function (i, ix) {
+          var meta = [i.variant].concat(i.adds).filter(Boolean).join(" · ");
+          return '<div class="line"><div style="flex:1"><h4>' + esc(i.name) + '</h4>' + (meta ? '<small>' + esc(meta) + '</small>' : "") + (i.note ? '<small>“' + esc(i.note) + '”</small>' : "")
+            + '<div class="qty"><button data-dec="' + ix + '" aria-label="Fewer">−</button><b>' + i.qty + '</b><button data-inc="' + ix + '" aria-label="More">+</button><button data-del="' + ix + '" aria-label="Remove" style="margin-left:8px;width:auto;padding:0 13px;font-size:12.5px">Remove</button></div></div>'
+            + '<b>' + rs(off(i.unit) * i.qty) + '</b></div>'
+        }).join("")
+          + '<button class="btn ghost wide" id="more">+ Add more items</button>';
+        $("#dFoot").innerHTML = totalsHTML() + '<button class="btn fire wide" id="toCheckout">Checkout →</button>';
+        $("#more").onclick = function () { closeAll(); document.getElementById("menu").scrollIntoView({ behavior: "smooth" }) };
+        $("#toCheckout").onclick = function () { step = "checkout"; drawCart() };
+        $("#dBody").querySelectorAll("[data-inc]").forEach(function (b) { b.onclick = function () { cart[b.dataset.inc].qty++; syncCart(); drawCart() } });
+        $("#dBody").querySelectorAll("[data-dec]").forEach(function (b) { b.onclick = function () { var i = cart[b.dataset.dec]; i.qty--; if (i.qty < 1) cart.splice(b.dataset.dec, 1); syncCart(); drawCart() } });
+        $("#dBody").querySelectorAll("[data-del]").forEach(function (b) { b.onclick = function () { cart.splice(b.dataset.del, 1); syncCart(); drawCart() } });
+        return;
+      }
+      /* checkout */
+      $("#dBody").innerHTML =
+        '<label class="f">How would you like it?</label><div class="seg" id="segType">'
+        + ["Delivery", "Pickup"].map(function (t) { return '<button data-t="' + t + '" class="' + (order.type === t ? "on" : "") + '">' + t + (t === "Pickup" ? " · NFC Phase 1" : "") + '</button>' }).join("") + "</div>"
+        + (order.type === "Pickup" ? '<p class="note">Jahangir Arcade, Plaza 49, Commercial Area, NFC Phase 1, Lahore.</p>' : "")
+        + '<label class="f" for="fName">Full name</label><input class="inp" id="fName" autocomplete="name" value="' + esc(order.name) + '">'
+        + '<label class="f" for="fPhone">Mobile number</label><input class="inp" id="fPhone" autocomplete="tel" inputmode="tel" placeholder="03xx xxxxxxx" value="' + esc(order.phone) + '">'
+        + (order.type === "Delivery" ? '<label class="f" for="fAddr">Delivery address</label><textarea class="inp" id="fAddr" rows="2" placeholder="House, street, block — NFC Phase 1">' + esc(order.address) + '</textarea>' : "")
+        + '<label class="f">Payment</label><div class="seg" id="segPay">'
+        + '<button data-p="Cash" class="' + (order.pay === "Cash" ? "on" : "") + '">' + (order.type === "Delivery" ? "Cash on delivery" : "Pay at counter") + '<br><small>16% tax</small></button>'
+        + '<button data-p="Card" class="' + (order.pay === "Card" ? "on" : "") + '">Card<br><small>8% tax</small></button></div>'
+        + '<div class="err" id="fErr"></div>'
+        + '<p class="note">This design prepares your complete order. To send it to the kitchen today, copy it and call the branch, or finish on the official ordering site — no fake “order placed” screens.</p>';
+      $("#dFoot").innerHTML = totalsHTML()
+        + '<button class="btn fire wide" id="copyOrder">Copy my order</button>'
+        + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a class="btn ghost wide" href="tel:4237825411">Call branch</a>'
+        + '<a class="btn ghost wide" href="https://charcoalandcheese.pk/" target="_blank" rel="noopener">Official site ↗</a></div>'
+        + '<button class="btn ghost wide" id="back" style="border:0">← Back to your order</button>';
+      function save() { order.name = $("#fName").value; order.phone = $("#fPhone").value; var a = $("#fAddr"); if (a) order.address = a.value }
+      $("#segType").querySelectorAll("button").forEach(function (b) { b.onclick = function () { save(); order.type = b.dataset.t; drawCart() } });
+      $("#segPay").querySelectorAll("button").forEach(function (b) { b.onclick = function () { save(); order.pay = b.dataset.p; drawCart() } });
+      $("#back").onclick = function () { save(); step = "cart"; drawCart() };
+      $("#copyOrder").onclick = function () {
+        save();
+        if (!order.name.trim() || order.phone.replace(/\D/g, "").length < 10 || (order.type === "Delivery" && !order.address.trim())) {
+          $("#fErr").textContent = "Add your name, a valid mobile number" + (order.type === "Delivery" ? " and the delivery address" : "") + " first."; return
+        }
+        var t = totals(), txt = "CHARCOAL & CHEESE — " + order.type.toUpperCase() + " ORDER\n" + order.name + " · " + order.phone
+          + (order.type === "Delivery" ? "\n" + order.address : "\nPickup: Plaza 49, NFC Phase 1, Lahore") + "\n\n"
+          + cart.map(function (i) { return i.qty + " × " + i.name + ([i.variant].concat(i.adds).filter(Boolean).length ? " (" + [i.variant].concat(i.adds).filter(Boolean).join(", ") + ")" : "") + (i.note ? ' — "' + i.note + '"' : "") + " — " + rs(off(i.unit) * i.qty) }).join("\n")
+          + "\n\nSubtotal " + rs(t.sub) + "\n10% online off −" + rs(t.disc) + "\nTax (" + (order.pay === "Card" ? "8% card" : "16% cash") + ") " + rs(t.tax) + "\nTOTAL " + rs(t.grand) + " · " + order.pay;
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { toast("Order copied — call 4237825411 to send it to the kitchen") }, function () { fallback() }) } else fallback();
+        function fallback() { var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast("Order copied — call 4237825411") } catch (e) { $("#fErr").textContent = txt } ta.remove() }
+      };
+    }
+
+    /* reveal */
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("in") }) }, { threshold: .12 });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el) });
+
+    /* ============ 3D STORY — the burger, built over fire ============ */
+    (function () {
+      var stage = $("#stage"), film = $("#film");
+      /* The burger layers are plain <img> elements, never WebGL textures: the app
+         webview serves this page in a sandboxed frame where CORS texture loads are
+         blocked, which left the hero empty. Images load everywhere; the 3D scene
+         below still drives their position, size and tilt every frame. */
+      var LAYERS = [["bottom", 0, 0], ["patty", .66, .07], ["veg", 1.42, .14], ["top", 2.32, .21]];
+      var burgerImgs = LAYERS.map(function (d, j) {
+        var img = document.createElement("img");
+        img.className = "blayer"; img.src = "assets/burger-" + d[0] + ".webp";
+        img.alt = j ? "" : "A charcoal-grilled cheeseburger with melted cheese, tomato and lettuce";
+        img.decoding = "async"; stage.appendChild(img); return img
+      });
+      var renderer; try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }) }
+      catch (e) {
+        stage.classList.add("no3d"); var c0 = document.querySelector(".chapter");
+        if (c0) { c0.style.opacity = 1; c0.classList.add("on") } return
+      }
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.18;
+      if (THREE.SRGBColorSpace !== undefined) renderer.outputColorSpace = THREE.SRGBColorSpace;
+      stage.insertBefore(renderer.domElement, stage.firstChild);
+      var scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x0b0908, 11, 20);
+      var camera = new THREE.PerspectiveCamera(36, 1, .1, 60); camera.position.set(0, 2.1, 10.5);
+      var B = new THREE.Group(); scene.add(B); var layers = [];
+      function layer(obj, y, spread) { obj.position.y = y; obj.userData = { y: y, s: spread }; B.add(obj); layers.push(obj); return obj }
+      /* THE REAL BURGER — one photograph cut into its own elements: brioche top,
+         tomato and lettuce, the charcoal patty under melted cheese, toasted base.
+         The stage, chapters, camera and scroll timing are the first version's, untouched. */
+      var BW = 4.55, i;
+      LAYERS.forEach(function (d) { var m = new THREE.Object3D(); m.position.z = d[2] + .05; layer(m, 0, d[1]) });
+      /* project each layer anchor through the same camera, so the photographs sit
+         exactly where the textured planes did, explode and sway included */
+      var _v = new THREE.Vector3(), _c = new THREE.Vector3();
+      function placeBurger() {
+        var w = stage.clientWidth, h = stage.clientHeight;
+        scene.updateMatrixWorld(); camera.updateMatrixWorld();
+        var focal = (h / 2) / Math.tan(camera.fov * Math.PI / 360);
+        layers.forEach(function (l, j) {
+          l.getWorldPosition(_v);
+          _c.copy(_v).applyMatrix4(camera.matrixWorldInverse); _v.project(camera);
+          var x = (_v.x * .5 + .5) * w, y = (-_v.y * .5 + .5) * h, px = BW * B.scale.x * focal / Math.max(.1, -_c.z);
+          burgerImgs[j].style.transform = "translate(" + x + "px," + y + "px) translate(-50%,-50%) perspective(" + focal + "px) rotateY(" + ((B.rotation.y + l.rotation.y) * 57.2958) + "deg) rotateX(" + (-l.rotation.x * 57.2958) + "deg) scale(" + (px / 455) + ")"
+        })
+      }
+      /* embers + smoke sprites */
+      function spriteTex(inner, outer) {
+        var cv = document.createElement("canvas"); cv.width = cv.height = 64; var g = cv.getContext("2d");
+        var gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+        return new THREE.CanvasTexture(cv)
+      }
+      var N = 260, ePos = new Float32Array(N * 3), eSeed = [];
+      for (i = 0; i < N; i++) { eSeed.push({ a: Math.random() * 6.28, r: .6 + Math.random() * 2.3, h: Math.random(), s: .35 + Math.random() * .9 }) }
+      var eGeo = new THREE.BufferGeometry(); eGeo.setAttribute("position", new THREE.BufferAttribute(ePos, 3));
+      var eMat = new THREE.PointsMaterial({ size: .11, map: spriteTex("rgba(255,200,110,1)", "rgba(255,80,0,0)"), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+      var embers = new THREE.Points(eGeo, eMat); embers.renderOrder = 20; B.add(embers);
+      var glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: spriteTex("rgba(255,120,26,.85)", "rgba(255,80,0,0)"), transparent: true, opacity: .3, depthWrite: false, blending: THREE.AdditiveBlending }));
+      glow.scale.set(7.4, 5.2, 1); glow.position.set(0, -.5, -1.4); B.add(glow);
+      var contact = new THREE.Sprite(new THREE.SpriteMaterial({ map: spriteTex("rgba(0,0,0,.92)", "rgba(0,0,0,0)"), transparent: true, opacity: .6, depthWrite: false }));
+      contact.scale.set(4.7, .72, 1); contact.position.set(0, -1.88, -.25); contact.renderOrder = 2; B.add(contact);
+      var smokeTex = spriteTex("rgba(200,180,165,.55)", "rgba(200,180,165,0)"), smokes = [];
+      for (i = 0; i < 14; i++) {
+        var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, transparent: true, opacity: .1, depthWrite: false }));
+        sp.userData = { h: i / 14, x: Math.sin(i * 5.3) * .7 }; B.add(sp); smokes.push(sp)
+      }
+      /* layout */
+      function resize() {
+        var w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+        if (w > 900) { B.position.set(2.3, -.3, 0); B.scale.setScalar(1) } else { B.position.set(0, 2.28, 0); B.scale.setScalar(w < 560 ? .52 : .72) }
+      }
+      addEventListener("resize", resize); resize();
+      /* chapters */
+      var chapters = [].slice.call(document.querySelectorAll(".chapter")), rail = $("#rail");
+      chapters.forEach(function (c, ix) {
+        var b = document.createElement("button"); b.innerHTML = "<i></i>";
+        b.setAttribute("aria-label", "Chapter " + (ix + 1));
+        b.onclick = function () {
+          var total = film.offsetHeight - innerHeight;
+          scrollTo({ top: film.offsetTop + total * (ix / (chapters.length - 1)) * .985, behavior: "smooth" })
+        };
+        rail.appendChild(b)
+      });
+      /* keyframes: explode, camera z, camera y, spin, fire */
+      var K = [[0, 10.5, 2.1, 0, .65], [.08, 8.6, 1.2, 1.5, 1.5], [.55, 9.6, 2.6, 3.4, 1.1], [1, 10.8, 3.1, 5.6, .8], [0, 10, 2.2, 7.6, .7]];
+      function lerp(a, b, t) { return a + (b - a) * t } function smooth(t) { return t * t * (3 - 2 * t) }
+      var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches, shown = -1, t0 = performance.now();
+      function frame(now) {
+        requestAnimationFrame(frame);
+        var t = (now - t0) / 1000, total = Math.max(1, film.offsetHeight - innerHeight);
+        var p = Math.min(1, Math.max(0, (scrollY - film.offsetTop) / total));
+        var f = p * (K.length - 1), ix = Math.min(K.length - 2, Math.floor(f)), lt = smooth(Math.min(1, f - ix));
+        var ex = lerp(K[ix][0], K[ix + 1][0], lt), cz = lerp(K[ix][1], K[ix + 1][1], lt), cy = lerp(K[ix][2], K[ix + 1][2], lt),
+          spin = lerp(K[ix][3], K[ix + 1][3], lt), heat = lerp(K[ix][4], K[ix + 1][4], lt);
+        layers.forEach(function (l, j) {
+          l.position.y = l.userData.y + l.userData.s * ex + (reduced ? 0 : Math.sin(t * 1.1 + j) * .022 * (.3 + ex));
+          l.rotation.y = (j % 2 ? 1 : -1) * ex * .1; l.rotation.x = ex * .05
+        });
+        B.rotation.y = Math.sin(spin) * .34 + (reduced ? 0 : Math.sin(t * .22) * .05);
+        B.position.y = stage.clientWidth > 900 ? -.3 - ex * .85 : 2.28 - ex * 1.75;
+        camera.position.set(0, cy, cz); camera.lookAt(stage.clientWidth > 900 ? .7 : 0, .25, 0);
+        glow.material.opacity = .13 + heat * .2 + (reduced ? 0 : Math.sin(t * 9) * .025 * heat);
+        contact.material.opacity = .62 - ex * .3; contact.scale.x = 4.7 + ex * .7;
+        eMat.opacity = Math.min(1, heat);
+        for (var i = 0; i < N; i++) {
+          var s = eSeed[i], h = (s.h + t * s.s * .14) % 1;
+          ePos[i * 3] = Math.cos(s.a + t * .25) * s.r * (1 - h * .35) + Math.sin(t * 2 + i) * .08;
+          ePos[i * 3 + 1] = -1.5 + h * 5.4; ePos[i * 3 + 2] = Math.sin(s.a + t * .25) * s.r * (1 - h * .35)
+        }
+        eGeo.attributes.position.needsUpdate = true;
+        smokes.forEach(function (sp, j) {
+          var h = (sp.userData.h + t * .045) % 1;
+          sp.position.set(sp.userData.x + Math.sin(t * .6 + j) * .35, .6 + h * 4.4, -.6);
+          var sc = 1.1 + h * 2.6; sp.scale.set(sc, sc, 1); sp.material.opacity = .07 * Math.sin(h * Math.PI) * heat
+        });
+        var active = Math.round(p * (chapters.length - 1));
+        chapters.forEach(function (c, j) {
+          var d = Math.abs(p * (chapters.length - 1) - j);
+          var op = Math.max(0, 1 - d * 2.1); c.style.opacity = op; c.style.display = op > .04 ? "block" : "none"; c.style.translate = "0 " + ((j - p * (chapters.length - 1)) * 26) + "px";
+          c.classList.toggle("on", j === active)
+        });
+        if (active !== shown) {
+          shown = active; $("#chapNo").textContent = "0" + (active + 1);
+          [].slice.call(rail.children).forEach(function (b, j) { b.classList.toggle("on", j === active) })
+        }
+        placeBurger();
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+
+</html>
